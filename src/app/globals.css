@@ -1,26 +1,80 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@plugin "@tailwindcss/typography";
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), ui-sans-serif, system-ui, sans-serif;
+  --color-space-950: #04060d;
+  --color-space-900: #0a0f1e;
+  --color-space-800: #141c33;
+  --color-glow: #f5b545;
+  --color-glow-cyan: #7dd3fc;
+  --color-dust: #9aa3b5;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-space-950);
+  color: #e8e6e1;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(245, 181, 69, 0.25);
+  color: #f5b545;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #04060d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 181, 69, 0.35);
+  border-radius: 3px;
+}
+
+.hud-panel {
+  background: rgba(6, 10, 20, 0.55);
+  border: 1px solid rgba(245, 181, 69, 0.18);
+  backdrop-filter: blur(8px);
+  border-radius: 0.5rem;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  border-radius: 0.75rem;
+  transition: border-color 0.3s, transform 0.3s, background 0.3s;
+}
+.glass-card:hover {
+  border-color: rgba(245, 181, 69, 0.45);
+  background: rgba(245, 181, 69, 0.05);
+  transform: translateY(-3px);
+}
+
+.planet-chip {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  color: var(--color-glow);
+  border: 1px solid rgba(245, 181, 69, 0.35);
+  border-radius: 999px;
+  padding: 0.35rem 1rem;
+  display: inline-block;
+}
+
+.starry-static {
+  background:
+    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.7) 0, transparent 100%),
+    radial-gradient(1px 1px at 70% 60%, rgba(255, 255, 255, 0.5) 0, transparent 100%),
+    radial-gradient(1.5px 1.5px at 45% 80%, rgba(255, 255, 255, 0.6) 0, transparent 100%),
+    radial-gradient(1px 1px at 85% 15%, rgba(255, 255, 255, 0.6) 0, transparent 100%),
+    radial-gradient(1px 1px at 10% 70%, rgba(255, 255, 255, 0.4) 0, transparent 100%),
+    #04060d;
 }

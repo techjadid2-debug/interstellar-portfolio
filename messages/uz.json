@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "Abdulvosit — AI Engineer · Dasturchi · Robototexnik",
+    "description": "Interstellar uslubidagi 3D portfolio: sun'iy intellekt, dasturiy ta'minot va robototexnika bo'yicha loyihalar hamda ta'lim."
+  },
+  "hero": {
+    "greeting": "KOSMIK SAYOHATGA XUSH KELIBSIZ",
+    "name": "ABDULVOSIT",
+    "tagline": "AI Engineer · Dasturchi · Robototexnik",
+    "sub": "Kelajakni bugun quraman — sun'iy intellekt, kod va robotlar orqali. Va bularni boshqalarga o'rgataman.",
+    "quote": "“Biz javobni yulduzlar orasidan topamiz.”",
+    "scroll": "Sayohatni boshlash uchun pastga aylantiring"
+  },
+  "wormhole": {
+    "caption": "Wormhole orqali o'tmoqdamiz…",
+    "sub": "10 milliard yorug'lik yili · 0 soniya"
+  },
+  "about": {
+    "planet": "MILLER SAYYORASI",
+    "title": "Men haqimda",
+    "bio": "Men uch olam kesishmasida ishlayman: sun'iy intellekt, dasturiy ta'minot va robototexnika. Har kuni shu sohalarda quraman, tajriba qilaman va eng muhimi — bilganlarimni o'quvchilarimga o'rgataman. Bu yerda har bir soat qadrli, xuddi Miller sayyorasidagidek.",
+    "fields": {
+      "ai": {
+        "title": "AI Engineering",
+        "desc": "Machine learning modellari, LLM-ilovalar, computer vision tizimlari — g'oyadan production'gacha."
+      },
+      "dev": {
+        "title": "Dasturlash",
+        "desc": "Web va backend ilovalar, avtomatlashtirish, toza arxitektura. Python, TypeScript va zamonaviy stack."
+      },
+      "robotics": {
+        "title": "Robototexnika",
+        "desc": "Mikrokontrollerlar, sensorlar, avtonom tizimlar — fizik olam bilan raqamli olamni bog'layman."
+      }
+    }
+  },
+  "projects": {
+    "planet": "MANN SAYYORASI",
+    "title": "Loyihalar",
+    "sub": "Ba'zi sayyoralar aldamchi bo'ladi. Bu loyihalar — haqiqiy.",
+    "linkLabel": "Batafsil",
+    "items": {
+      "p1": {
+        "title": "AI Chatbot Platformasi",
+        "desc": "O'zbek tilini tushunadigan, ta'lim uchun moslashtirilgan suhbat boti. (Placeholder — o'z loyihangiz bilan almashtiring)",
+        "tags": "LLM · Python · RAG"
+      },
+      "p2": {
+        "title": "Computer Vision Tizimi",
+        "desc": "Real vaqtda obyektlarni aniqlash va kuzatish tizimi. (Placeholder — o'z loyihangiz bilan almashtiring)",
+        "tags": "OpenCV · YOLO · Edge AI"
+      },
+      "p3": {
+        "title": "Ta'lim Robototexnika Kiti",
+        "desc": "O'quvchilar uchun qadam-baqadam robot yasash to'plami va darslik. (Placeholder — o'z loyihangiz bilan almashtiring)",
+        "tags": "Arduino · C++ · 3D Print"
+      },
+      "p4": {
+        "title": "Interstellar Portfolio",
+        "desc": "Aynan shu sayt — Three.js va Next.js bilan qurilgan 3D kosmik sayohat.",
+        "tags": "Next.js · Three.js · R3F"
+      }
+    }
+  },
+  "education": {
+    "planet": "EDMUNDS SAYYORASI",
+    "title": "Ta'lim va Kurslar",
+    "sub": "Plan A — bilimni keyingi avlodga uzatish. Men shu reja ustida ishlayman.",
+    "stats": {
+      "students": "o'quvchi",
+      "studentsValue": "500+",
+      "courses": "kurs",
+      "coursesValue": "3",
+      "years": "yil tajriba",
+      "yearsValue": "5+"
+    },
+    "items": {
+      "c1": {
+        "title": "Sun'iy Intellekt Asoslari",
+        "desc": "ML tushunchalari, Python bilan amaliy modellar, real loyihalar. (Placeholder)",
+        "level": "Boshlang'ich → O'rta"
+      },
+      "c2": {
+        "title": "Python Dasturlash",
+        "desc": "Noldan boshlab dasturlash: mantiq, algoritmlar, amaliy ilovalar. (Placeholder)",
+        "level": "Boshlang'ich"
+      },
+      "c3": {
+        "title": "Robototexnika",
+        "desc": "Arduino, sensorlar, harakatlanuvchi robotlar — qo'l bilan yasab o'rganish. (Placeholder)",
+        "level": "Boshlang'ich → O'rta"
+      }
+    }
+  },
+  "tesseract": {
+    "planet": "TESSERACT",
+    "title": "Bog'lanish va Blog",
+    "sub": "Vaqt bu yerda fizik o'lchov. Xabaringiz menga albatta yetib boradi.",
+    "blogTitle": "So'nggi maqolalar",
+    "blogAll": "Barcha maqolalar",
+    "contactTitle": "Bog'lanish",
+    "contactSub": "Loyiha, hamkorlik yoki kurslar bo'yicha yozing:",
+    "emailCta": "Xabar yozish",
+    "socials": {
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube"
+    }
+  },
+  "hud": {
+    "brand": "A.V. // ENDURANCE",
+    "tars": {
+      "s0": "Bu — Gargantua. Juda yaqinlashmang: deadline'lar 7 yilga cho'zilishi mumkin.",
+      "s1": "Wormhole barqaror. Halollik darajasi: 90%.",
+      "s2": "Miller sayyorasi. Bu yerda har bir soat — Yerda yetti yil.",
+      "s3": "Doktor Mann yolg'on gapirgan edi. Bu loyihalar esa — haqiqiy.",
+      "s4": "Ta'lim — bu Plan A. Insoniyatni qutqarish rejasi.",
+      "s5": "Tesseract. Xabar qoldiring — men uni to'g'ri vaqtga yetkazaman."
+    },
+    "tarsHumor": "Yumor: 75%",
+    "timeTitle": "MILLER VAQTI",
+    "timeSession": "Sessiya",
+    "timeEarth": "Yerda o'tdi",
+    "timeYears": "yil",
+    "timeDays": "kun",
+    "timeHours": "soat",
+    "audioPlay": "Musiqani yoqish",
+    "audioPause": "Musiqani o'chirish",
+    "audioMissing": "Trek topilmadi — public/audio/interstellar.mp3 faylini qo'shing",
+    "nav": {
+      "s0": "Gargantua",
+      "s1": "Wormhole",
+      "s2": "Men haqimda",
+      "s3": "Loyihalar",
+      "s4": "Ta'lim",
+      "s5": "Bog'lanish"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "sub": "AI, dasturlash va robototexnika haqida yozuvlar",
+    "back": "Sayohatga qaytish",
+    "backToList": "Blogga qaytish",
+    "readMore": "O'qish",
+    "minRead": "daqiqa o'qish",
+    "empty": "Hozircha maqolalar yo'q."
+  },
+  "footer": {
+    "note": "Yulduzlar orasida qurilgan · Next.js + Three.js",
+    "rights": "Barcha huquqlar himoyalangan."
+  }
+}

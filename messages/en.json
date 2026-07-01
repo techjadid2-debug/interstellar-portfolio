@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "title": "Abdulvosit — AI Engineer · Developer · Roboticist",
+    "description": "An Interstellar-styled 3D portfolio: projects and teaching in artificial intelligence, software, and robotics."
+  },
+  "hero": {
+    "greeting": "WELCOME TO THE VOYAGE",
+    "name": "ABDULVOSIT",
+    "tagline": "AI Engineer · Developer · Roboticist",
+    "sub": "I build the future today — with artificial intelligence, code, and robots. And I teach others to do the same.",
+    "quote": "“We've always defined ourselves by the ability to overcome the impossible.”",
+    "scroll": "Scroll down to begin the journey"
+  },
+  "wormhole": {
+    "caption": "Passing through the wormhole…",
+    "sub": "10 billion light years · 0 seconds"
+  },
+  "about": {
+    "planet": "MILLER'S PLANET",
+    "title": "About me",
+    "bio": "I work at the intersection of three worlds: artificial intelligence, software, and robotics. Every day I build, experiment — and most importantly, teach what I know to my students. Here, every hour counts, just like on Miller's planet.",
+    "fields": {
+      "ai": {
+        "title": "AI Engineering",
+        "desc": "Machine learning models, LLM applications, computer vision systems — from idea to production."
+      },
+      "dev": {
+        "title": "Software Development",
+        "desc": "Web and backend applications, automation, clean architecture. Python, TypeScript, and a modern stack."
+      },
+      "robotics": {
+        "title": "Robotics",
+        "desc": "Microcontrollers, sensors, autonomous systems — connecting the physical world to the digital one."
+      }
+    }
+  },
+  "projects": {
+    "planet": "MANN'S PLANET",
+    "title": "Projects",
+    "sub": "Some planets lie to you. These projects are real.",
+    "linkLabel": "Details",
+    "items": {
+      "p1": {
+        "title": "AI Chatbot Platform",
+        "desc": "A conversational bot that understands Uzbek, tailored for education. (Placeholder — replace with your project)",
+        "tags": "LLM · Python · RAG"
+      },
+      "p2": {
+        "title": "Computer Vision System",
+        "desc": "Real-time object detection and tracking system. (Placeholder — replace with your project)",
+        "tags": "OpenCV · YOLO · Edge AI"
+      },
+      "p3": {
+        "title": "Educational Robotics Kit",
+        "desc": "A step-by-step robot building kit and textbook for students. (Placeholder — replace with your project)",
+        "tags": "Arduino · C++ · 3D Print"
+      },
+      "p4": {
+        "title": "Interstellar Portfolio",
+        "desc": "This very site — a 3D cosmic journey built with Three.js and Next.js.",
+        "tags": "Next.js · Three.js · R3F"
+      }
+    }
+  },
+  "education": {
+    "planet": "EDMUNDS' PLANET",
+    "title": "Teaching & Courses",
+    "sub": "Plan A is passing knowledge to the next generation. That's the plan I'm working on.",
+    "stats": {
+      "students": "students",
+      "studentsValue": "500+",
+      "courses": "courses",
+      "coursesValue": "3",
+      "years": "years experience",
+      "yearsValue": "5+"
+    },
+    "items": {
+      "c1": {
+        "title": "Foundations of AI",
+        "desc": "ML concepts, hands-on models with Python, real projects. (Placeholder)",
+        "level": "Beginner → Intermediate"
+      },
+      "c2": {
+        "title": "Python Programming",
+        "desc": "Programming from zero: logic, algorithms, practical applications. (Placeholder)",
+        "level": "Beginner"
+      },
+      "c3": {
+        "title": "Robotics",
+        "desc": "Arduino, sensors, moving robots — learning by building with your hands. (Placeholder)",
+        "level": "Beginner → Intermediate"
+      }
+    }
+  },
+  "tesseract": {
+    "planet": "THE TESSERACT",
+    "title": "Contact & Blog",
+    "sub": "Time is a physical dimension here. Your message will reach me.",
+    "blogTitle": "Latest posts",
+    "blogAll": "All posts",
+    "contactTitle": "Get in touch",
+    "contactSub": "Write to me about projects, collaboration, or courses:",
+    "emailCta": "Send a message",
+    "socials": {
+      "github": "GitHub",
+      "telegram": "Telegram",
+      "linkedin": "LinkedIn",
+      "youtube": "YouTube"
+    }
+  },
+  "hud": {
+    "brand": "A.V. // ENDURANCE",
+    "tars": {
+      "s0": "That's Gargantua. Don't get too close — your deadlines could stretch by 7 years.",
+      "s1": "Wormhole stable. Honesty setting: 90%.",
+      "s2": "Miller's planet. One hour here is seven years on Earth.",
+      "s3": "Dr. Mann lied. These projects, however, are real.",
+      "s4": "Teaching is Plan A. The plan to save humanity.",
+      "s5": "The Tesseract. Leave a message — I'll deliver it to the right moment in time."
+    },
+    "tarsHumor": "Humor: 75%",
+    "timeTitle": "MILLER TIME",
+    "timeSession": "Session",
+    "timeEarth": "Passed on Earth",
+    "timeYears": "yr",
+    "timeDays": "d",
+    "timeHours": "h",
+    "audioPlay": "Play music",
+    "audioPause": "Pause music",
+    "audioMissing": "No track found — add public/audio/interstellar.mp3",
+    "nav": {
+      "s0": "Gargantua",
+      "s1": "Wormhole",
+      "s2": "About",
+      "s3": "Projects",
+      "s4": "Teaching",
+      "s5": "Contact"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "sub": "Notes on AI, software, and robotics",
+    "back": "Back to the voyage",
+    "backToList": "Back to blog",
+    "readMore": "Read",
+    "minRead": "min read",
+    "empty": "No posts yet."
+  },
+  "footer": {
+    "note": "Built among the stars · Next.js + Three.js",
+    "rights": "All rights reserved."
+  }
+}
