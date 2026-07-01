@@ -1,13 +1,14 @@
 {
   "meta": {
-    "title": "Abdulvosit — AI Engineer · Developer · Roboticist",
-    "description": "An Interstellar-styled 3D portfolio: projects and teaching in artificial intelligence, software, and robotics."
+    "title": "Abdulvosit Zokirjonov — AI Engineer · Developer · Roboticist",
+    "description": "Abdulvosit Zokirjonov's Interstellar-styled 3D portfolio: projects and teaching in artificial intelligence, robotics, and software."
   },
   "hero": {
     "greeting": "WELCOME TO THE VOYAGE",
     "name": "ABDULVOSIT",
+    "surname": "ZOKIRJONOV",
     "tagline": "AI Engineer · Developer · Roboticist",
-    "sub": "I build the future today — with artificial intelligence, code, and robots. And I teach others to do the same.",
+    "sub": "IT and robotics are my creative playground. I blend technology with design and creativity — and teach my students to do the same.",
     "quote": "“We've always defined ourselves by the ability to overcome the impossible.”",
     "scroll": "Scroll down to begin the journey"
   },
@@ -18,19 +19,19 @@
   "about": {
     "planet": "MILLER'S PLANET",
     "title": "About me",
-    "bio": "I work at the intersection of three worlds: artificial intelligence, software, and robotics. Every day I build, experiment — and most importantly, teach what I know to my students. Here, every hour counts, just like on Miller's planet.",
+    "bio": "I work at the intersection of three worlds: artificial intelligence, software, and robotics. I currently teach the \"Foundations of AI\" course at Najot Ta'lim, work on the Chaqimchi AI project, and teach at Rahimov School. Every hour counts here — just like on Miller's planet.",
     "fields": {
       "ai": {
         "title": "AI Engineering",
-        "desc": "Machine learning models, LLM applications, computer vision systems — from idea to production."
+        "desc": "Data science and AI: machine learning models and computer vision systems — from idea to production."
       },
       "dev": {
         "title": "Software Development",
-        "desc": "Web and backend applications, automation, clean architecture. Python, TypeScript, and a modern stack."
+        "desc": "Practical applications with Python and C/C++, automation, and AI integrations. Modern stack, clean architecture."
       },
       "robotics": {
         "title": "Robotics",
-        "desc": "Microcontrollers, sensors, autonomous systems — connecting the physical world to the digital one."
+        "desc": "Arduino (C/C++), Raspberry Pi (Python), electronics and physics — connecting the physical world to the digital one."
       }
     }
   },
@@ -41,30 +42,30 @@
     "linkLabel": "Details",
     "items": {
       "p1": {
-        "title": "AI Chatbot Platform",
-        "desc": "A conversational bot that understands Uzbek, tailored for education. (Placeholder — replace with your project)",
-        "tags": "LLM · Python · RAG"
+        "title": "Chaqimchi AI",
+        "desc": "Camera + AI digital monitoring platform: attendance and safety monitoring for learning centers, security for small businesses, and child monitoring for parents.",
+        "tags": "Computer Vision · AI · Monitoring"
       },
       "p2": {
-        "title": "Computer Vision System",
-        "desc": "Real-time object detection and tracking system. (Placeholder — replace with your project)",
-        "tags": "OpenCV · YOLO · Edge AI"
+        "title": "Robotics Education Work",
+        "desc": "Educational robots, kits, and hands-on lessons built with students at Robotronix and Robbit Kids.",
+        "tags": "Arduino · Raspberry Pi · Education"
       },
       "p3": {
-        "title": "Educational Robotics Kit",
-        "desc": "A step-by-step robot building kit and textbook for students. (Placeholder — replace with your project)",
-        "tags": "Arduino · C++ · 3D Print"
+        "title": "Interstellar Portfolio",
+        "desc": "This very site — a 3D cosmic journey built with Three.js and Next.js, featuring the TARS AI assistant.",
+        "tags": "Next.js · Three.js · Gemini AI"
       },
       "p4": {
-        "title": "Interstellar Portfolio",
-        "desc": "This very site — a 3D cosmic journey built with Three.js and Next.js.",
-        "tags": "Next.js · Three.js · R3F"
+        "title": "Many more projects",
+        "desc": "New projects and technical posts on my Telegram channel — follow along.",
+        "tags": "@tech_jadid →"
       }
     }
   },
   "education": {
     "planet": "EDMUNDS' PLANET",
-    "title": "Teaching & Courses",
+    "title": "Teaching & Experience",
     "sub": "Plan A is passing knowledge to the next generation. That's the plan I'm working on.",
     "stats": {
       "students": "students",
@@ -74,21 +75,45 @@
       "years": "years experience",
       "yearsValue": "5+"
     },
-    "items": {
-      "c1": {
-        "title": "Foundations of AI",
-        "desc": "ML concepts, hands-on models with Python, real projects. (Placeholder)",
-        "level": "Beginner → Intermediate"
+    "jobsTitle": "Where I teach",
+    "jobs": {
+      "j1": {
+        "title": "Najot Ta'lim",
+        "role": "\"Foundations of AI\" course instructor",
+        "period": "now"
       },
-      "c2": {
-        "title": "Python Programming",
-        "desc": "Programming from zero: logic, algorithms, practical applications. (Placeholder)",
-        "level": "Beginner"
+      "j2": {
+        "title": "Rahimov School",
+        "role": "Teacher",
+        "period": "now"
       },
-      "c3": {
-        "title": "Robotics",
-        "desc": "Arduino, sensors, moving robots — learning by building with your hands. (Placeholder)",
-        "level": "Beginner → Intermediate"
+      "j3": {
+        "title": "Robotronix LLC",
+        "role": "Teacher & engineer",
+        "period": "2024"
+      },
+      "j4": {
+        "title": "Robbit Kids LLC",
+        "role": "Teacher",
+        "period": "2024"
+      }
+    },
+    "timelineTitle": "My education",
+    "timeline": {
+      "t1": {
+        "period": "2018–2020",
+        "place": "TUIT Fergana Academic Lyceum",
+        "field": "Exact sciences"
+      },
+      "t2": {
+        "period": "2020–2022",
+        "place": "Tashkent State Technical University",
+        "field": "Mechatronics & Robotics"
+      },
+      "t3": {
+        "period": "2022–2025",
+        "place": "Fergana Polytechnic Institute",
+        "field": "Artificial Intelligence"
       }
     }
   },
@@ -101,15 +126,16 @@
     "contactTitle": "Get in touch",
     "contactSub": "Write to me about projects, collaboration, or courses:",
     "emailCta": "Send a message",
+    "location": "Fergana, Uzbekistan",
     "socials": {
-      "github": "GitHub",
       "telegram": "Telegram",
-      "linkedin": "LinkedIn",
-      "youtube": "YouTube"
+      "channel": "Channel: @tech_jadid",
+      "phone": "+998 93 222 50 70",
+      "email": "Email"
     }
   },
   "hud": {
-    "brand": "A.V. // ENDURANCE",
+    "brand": "A.Z. // ENDURANCE",
     "tars": {
       "s0": "That's Gargantua. Don't get too close — your deadlines could stretch by 7 years.",
       "s1": "Wormhole stable. Honesty setting: 90%.",
@@ -119,6 +145,16 @@
       "s5": "The Tesseract. Leave a message — I'll deliver it to the right moment in time."
     },
     "tarsHumor": "Humor: 75%",
+    "chatHint": "Chat with TARS",
+    "chatPlaceholder": "Ask TARS…",
+    "chatSend": "Send",
+    "chatThinking": "TARS is thinking…",
+    "chatError": "Connection lost. Try again — honesty setting: 90%.",
+    "chatGreeting": "Hi! I'm TARS — Abdulvosit's AI assistant. Ask me about him, his projects, or his courses. You can also hold the mic button to speak.",
+    "chatMic": "Hold to speak",
+    "chatVoiceOn": "Voice replies on",
+    "chatVoiceOff": "Voice replies off",
+    "chatClose": "Close",
     "timeTitle": "MILLER TIME",
     "timeSession": "Session",
     "timeEarth": "Passed on Earth",

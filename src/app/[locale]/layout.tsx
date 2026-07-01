@@ -30,6 +30,12 @@ export async function generateMetadata({
   return {
     title: t("title"),
     description: t("description"),
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      images: [{ url: "/images/profile.jpg", width: 1024, height: 683 }],
+      type: "website",
+    },
   };
 }
 

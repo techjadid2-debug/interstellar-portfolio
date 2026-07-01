@@ -1,8 +1,14 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { PostMeta } from "@/lib/blog";
 
-const CONTACT_EMAIL = "techjadid2@gmail.com";
+const CONTACT = {
+  email: "zokirjonovabdulvosit002@gmail.com",
+  phone: "+998932225070",
+  telegram: "https://t.me/fibotai",
+  channel: "https://t.me/tech_jadid",
+};
 
 function SectionShell({
   children,
@@ -34,6 +40,9 @@ export function HeroSection() {
       <h1 className="mt-6 font-display text-4xl font-bold tracking-[0.18em] text-white drop-shadow-[0_0_25px_rgba(245,181,69,0.35)] md:text-7xl">
         {t("name")}
       </h1>
+      <p className="mt-2 font-display text-xl font-semibold tracking-[0.3em] text-[#f5b545]/90 md:text-3xl">
+        {t("surname")}
+      </p>
       <p className="mt-4 text-base tracking-[0.15em] text-[#9aa3b5] md:text-xl">{t("tagline")}</p>
       <p className="mt-6 max-w-md text-sm leading-relaxed text-[#c8cdd8] md:text-base">{t("sub")}</p>
       <p className="mt-10 text-xs italic text-[#6b7487]">{t("quote")}</p>
@@ -63,7 +72,18 @@ export function AboutSection() {
   return (
     <SectionShell align="left">
       <span className="planet-chip">{t("planet")}</span>
-      <h2 className="mt-5 font-display text-3xl font-bold text-white md:text-4xl">{t("title")}</h2>
+      <div className="mt-5 flex items-center gap-5">
+        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2 border-[#f5b545]/60 shadow-[0_0_25px_rgba(245,181,69,0.25)] md:h-24 md:w-24">
+          <Image
+            src="/images/profile.jpg"
+            alt="Abdulvosit Zokirjonov"
+            fill
+            sizes="96px"
+            className="object-cover"
+          />
+        </div>
+        <h2 className="font-display text-3xl font-bold text-white md:text-4xl">{t("title")}</h2>
+      </div>
       <p className="mt-4 text-sm leading-relaxed text-[#c8cdd8] md:text-base">{t("bio")}</p>
       <div className="mt-8 grid gap-4">
         {fields.map((f) => (
@@ -88,13 +108,22 @@ export function ProjectsSection() {
       <h2 className="mt-5 font-display text-3xl font-bold text-white md:text-4xl">{t("title")}</h2>
       <p className="mt-3 text-sm italic text-[#9aa3b5]">{t("sub")}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {items.map((p) => (
-          <div key={p} className="glass-card p-5">
-            <h3 className="font-display text-sm font-semibold text-white">{t(`items.${p}.title`)}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#c8cdd8]">{t(`items.${p}.desc`)}</p>
-            <p className="mt-3 text-[0.65rem] tracking-[0.15em] text-[#f5b545]">{t(`items.${p}.tags`)}</p>
-          </div>
-        ))}
+        {items.map((p) => {
+          const card = (
+            <div className="glass-card h-full p-5">
+              <h3 className="font-display text-sm font-semibold text-white">{t(`items.${p}.title`)}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-[#c8cdd8]">{t(`items.${p}.desc`)}</p>
+              <p className="mt-3 text-[0.65rem] tracking-[0.15em] text-[#f5b545]">{t(`items.${p}.tags`)}</p>
+            </div>
+          );
+          return p === "p4" ? (
+            <a key={p} href={CONTACT.channel} target="_blank" rel="noopener noreferrer">
+              {card}
+            </a>
+          ) : (
+            <div key={p}>{card}</div>
+          );
+        })}
       </div>
     </SectionShell>
   );
@@ -102,7 +131,8 @@ export function ProjectsSection() {
 
 export function EducationSection() {
   const t = useTranslations("education");
-  const items = ["c1", "c2", "c3"] as const;
+  const jobs = ["j1", "j2", "j3", "j4"] as const;
+  const timeline = ["t1", "t2", "t3"] as const;
   const stats = ["students", "courses", "years"] as const;
   return (
     <SectionShell align="left">
@@ -117,16 +147,39 @@ export function EducationSection() {
           </div>
         ))}
       </div>
-      <div className="mt-8 grid gap-4">
-        {items.map((c) => (
-          <div key={c} className="glass-card p-5">
-            <div className="flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-sm font-semibold text-white">{t(`items.${c}.title`)}</h3>
-              <span className="shrink-0 text-[0.6rem] tracking-wider text-[#7dd3fc]">
-                {t(`items.${c}.level`)}
+
+      <h3 className="mt-8 font-display text-xs font-semibold tracking-[0.3em] text-[#7dd3fc] uppercase">
+        {t("jobsTitle")}
+      </h3>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {jobs.map((j) => (
+          <div key={j} className="glass-card p-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <h4 className="font-display text-sm font-semibold text-white">{t(`jobs.${j}.title`)}</h4>
+              <span className="shrink-0 text-[0.6rem] tracking-wider text-[#f5b545]">
+                {t(`jobs.${j}.period`)}
               </span>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-[#c8cdd8]">{t(`items.${c}.desc`)}</p>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#c8cdd8]">{t(`jobs.${j}.role`)}</p>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="mt-8 font-display text-xs font-semibold tracking-[0.3em] text-[#7dd3fc] uppercase">
+        {t("timelineTitle")}
+      </h3>
+      <div className="mt-4 space-y-0">
+        {timeline.map((tl, i) => (
+          <div key={tl} className="flex gap-4">
+            <div className="flex flex-col items-center">
+              <span className="mt-1.5 block h-2 w-2 shrink-0 rounded-full border border-[#f5b545] bg-[#f5b545]/40" />
+              {i < timeline.length - 1 && <span className="w-px flex-1 bg-[#f5b545]/25" />}
+            </div>
+            <div className="pb-5">
+              <p className="text-[0.65rem] tracking-[0.2em] text-[#f5b545]">{t(`timeline.${tl}.period`)}</p>
+              <p className="mt-0.5 text-sm font-semibold text-white">{t(`timeline.${tl}.place`)}</p>
+              <p className="text-xs text-[#9aa3b5]">{t(`timeline.${tl}.field`)}</p>
+            </div>
           </div>
         ))}
       </div>
@@ -138,7 +191,6 @@ export function TesseractSection({ posts }: { posts: PostMeta[] }) {
   const t = useTranslations("tesseract");
   const tf = useTranslations("footer");
   const tb = useTranslations("blog");
-  const socials = ["github", "telegram", "linkedin", "youtube"] as const;
   return (
     <section className="flex min-h-screen flex-col items-center justify-center px-6 py-24 text-center">
       <span className="planet-chip">{t("planet")}</span>
@@ -178,28 +230,48 @@ export function TesseractSection({ posts }: { posts: PostMeta[] }) {
           </h3>
           <p className="mt-3 text-xs leading-relaxed text-[#c8cdd8]">{t("contactSub")}</p>
           <a
-            href={`mailto:${CONTACT_EMAIL}`}
+            href={`mailto:${CONTACT.email}`}
             className="mt-5 inline-block rounded-full border border-[#f5b545]/50 px-6 py-2 font-display text-xs tracking-[0.2em] text-[#f5b545] uppercase transition-colors hover:bg-[#f5b545]/10"
           >
             {t("emailCta")}
           </a>
-          <div className="mt-6 flex flex-wrap gap-4">
-            {socials.map((s) => (
-              <a
-                key={s}
-                href="#"
-                className="text-xs tracking-wider text-[#9aa3b5] transition-colors hover:text-[#7dd3fc]"
-              >
-                {t(`socials.${s}`)}
-              </a>
-            ))}
+          <div className="mt-6 flex flex-col gap-2.5">
+            <a
+              href={CONTACT.telegram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs tracking-wider text-[#9aa3b5] transition-colors hover:text-[#7dd3fc]"
+            >
+              ✈ {t("socials.telegram")}: @fibotai
+            </a>
+            <a
+              href={CONTACT.channel}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs tracking-wider text-[#9aa3b5] transition-colors hover:text-[#7dd3fc]"
+            >
+              ✈ {t("socials.channel")}
+            </a>
+            <a
+              href={`tel:${CONTACT.phone}`}
+              className="text-xs tracking-wider text-[#9aa3b5] transition-colors hover:text-[#7dd3fc]"
+            >
+              ☏ {t("socials.phone")}
+            </a>
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="text-xs tracking-wider break-all text-[#9aa3b5] transition-colors hover:text-[#7dd3fc]"
+            >
+              ✉ {CONTACT.email}
+            </a>
+            <p className="text-xs tracking-wider text-[#6b7487]">⌖ {t("location")}</p>
           </div>
         </div>
       </div>
 
       <footer className="mt-16 text-[0.65rem] tracking-[0.2em] text-[#6b7487]">
         <p>{tf("note")}</p>
-        <p className="mt-1">© {new Date().getFullYear()} · {tf("rights")}</p>
+        <p className="mt-1">© {new Date().getFullYear()} Abdulvosit Zokirjonov · {tf("rights")}</p>
       </footer>
     </section>
   );

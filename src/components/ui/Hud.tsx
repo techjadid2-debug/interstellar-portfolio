@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "framer-motion";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useJourney } from "@/store/useJourney";
 import { SECTION_COUNT } from "@/components/canvas/journey";
+import TarsChat from "./TarsChat";
 
 // Miller's planet: 1 hour = 7 Earth years.
 const MILLER_FACTOR = 7 * 365.25 * 24;
@@ -116,29 +116,6 @@ function AudioPlayer() {
   );
 }
 
-function TarsCaption({ section }: { section: number }) {
-  const t = useTranslations("hud");
-  return (
-    <div className="hud-panel max-w-64 px-3 py-2">
-      <p className="font-display text-[0.55rem] tracking-[0.3em] text-[#7dd3fc]">
-        TARS <span className="text-[#6b7487]">· {t("tarsHumor")}</span>
-      </p>
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={section}
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.35 }}
-          className="mt-1 text-[0.7rem] leading-snug text-[#c8cdd8]"
-        >
-          {t(`tars.s${section}`)}
-        </motion.p>
-      </AnimatePresence>
-    </div>
-  );
-}
-
 function NavDots({ section }: { section: number }) {
   const t = useTranslations("hud");
   const go = (i: number) => {
@@ -198,7 +175,7 @@ export default function Hud() {
         <AudioPlayer />
       </div>
       <div className="pointer-events-auto absolute right-5 bottom-5 md:right-8 md:bottom-6">
-        <TarsCaption section={section} />
+        <TarsChat section={section} />
       </div>
     </div>
   );

@@ -1,13 +1,14 @@
 {
   "meta": {
-    "title": "Abdulvosit — AI Engineer · Dasturchi · Robototexnik",
-    "description": "Interstellar uslubidagi 3D portfolio: sun'iy intellekt, dasturiy ta'minot va robototexnika bo'yicha loyihalar hamda ta'lim."
+    "title": "Abdulvosit Zokirjonov — AI Engineer · Dasturchi · Robototexnik",
+    "description": "Abdulvosit Zokirjonovning Interstellar uslubidagi 3D portfoliosi: sun'iy intellekt, robototexnika va dasturlash bo'yicha loyihalar hamda ta'lim."
   },
   "hero": {
     "greeting": "KOSMIK SAYOHATGA XUSH KELIBSIZ",
     "name": "ABDULVOSIT",
+    "surname": "ZOKIRJONOV",
     "tagline": "AI Engineer · Dasturchi · Robototexnik",
-    "sub": "Kelajakni bugun quraman — sun'iy intellekt, kod va robotlar orqali. Va bularni boshqalarga o'rgataman.",
+    "sub": "IT va robototexnika — bu mening ijodiy maydonim. Texnologiyani dizayn va kreativlik bilan uyg'unlashtirib ishlayman. Va bularni o'quvchilarimga o'rgataman.",
     "quote": "“Biz javobni yulduzlar orasidan topamiz.”",
     "scroll": "Sayohatni boshlash uchun pastga aylantiring"
   },
@@ -18,19 +19,19 @@
   "about": {
     "planet": "MILLER SAYYORASI",
     "title": "Men haqimda",
-    "bio": "Men uch olam kesishmasida ishlayman: sun'iy intellekt, dasturiy ta'minot va robototexnika. Har kuni shu sohalarda quraman, tajriba qilaman va eng muhimi — bilganlarimni o'quvchilarimga o'rgataman. Bu yerda har bir soat qadrli, xuddi Miller sayyorasidagidek.",
+    "bio": "Men uch olam kesishmasida ishlayman: sun'iy intellekt, dasturiy ta'minot va robototexnika. Hozir Najot Ta'limda \"Sun'iy intellekt asoslari\" kursida ustozman, Chaqimchi AI loyihasida va Rahimov School maktabida ishlayman. Bu yerda har bir soat qadrli — xuddi Miller sayyorasidagidek.",
     "fields": {
       "ai": {
         "title": "AI Engineering",
-        "desc": "Machine learning modellari, LLM-ilovalar, computer vision tizimlari — g'oyadan production'gacha."
+        "desc": "Data Science va sun'iy intellekt: machine learning modellari, computer vision tizimlari — g'oyadan production'gacha."
       },
       "dev": {
         "title": "Dasturlash",
-        "desc": "Web va backend ilovalar, avtomatlashtirish, toza arxitektura. Python, TypeScript va zamonaviy stack."
+        "desc": "Python va C/C++ bilan amaliy ilovalar, avtomatlashtirish va AI integratsiyalar. Zamonaviy stack, toza arxitektura."
       },
       "robotics": {
         "title": "Robototexnika",
-        "desc": "Mikrokontrollerlar, sensorlar, avtonom tizimlar — fizik olam bilan raqamli olamni bog'layman."
+        "desc": "Arduino (C/C++), Raspberry Pi (Python), elektronika va fizika — fizik olam bilan raqamli olamni bog'layman."
       }
     }
   },
@@ -41,30 +42,30 @@
     "linkLabel": "Batafsil",
     "items": {
       "p1": {
-        "title": "AI Chatbot Platformasi",
-        "desc": "O'zbek tilini tushunadigan, ta'lim uchun moslashtirilgan suhbat boti. (Placeholder — o'z loyihangiz bilan almashtiring)",
-        "tags": "LLM · Python · RAG"
+        "title": "Chaqimchi AI",
+        "desc": "Kamera + AI raqamli nazorat platformasi: o'quv markazlar uchun davomat va xavfsizlik monitoringi, kichik bizneslar uchun xavfsizlik, ota-onalar uchun farzand nazorati.",
+        "tags": "Computer Vision · AI · Monitoring"
       },
       "p2": {
-        "title": "Computer Vision Tizimi",
-        "desc": "Real vaqtda obyektlarni aniqlash va kuzatish tizimi. (Placeholder — o'z loyihangiz bilan almashtiring)",
-        "tags": "OpenCV · YOLO · Edge AI"
+        "title": "Robototexnika ta'lim ishlari",
+        "desc": "Robotronix va Robbit Kids'da o'quvchilar bilan yasalgan o'quv robotlari, to'plamlar va amaliy darslar.",
+        "tags": "Arduino · Raspberry Pi · Ta'lim"
       },
       "p3": {
-        "title": "Ta'lim Robototexnika Kiti",
-        "desc": "O'quvchilar uchun qadam-baqadam robot yasash to'plami va darslik. (Placeholder — o'z loyihangiz bilan almashtiring)",
-        "tags": "Arduino · C++ · 3D Print"
+        "title": "Interstellar Portfolio",
+        "desc": "Aynan shu sayt — Three.js va Next.js bilan qurilgan 3D kosmik sayohat, TARS AI assistent bilan.",
+        "tags": "Next.js · Three.js · Gemini AI"
       },
       "p4": {
-        "title": "Interstellar Portfolio",
-        "desc": "Aynan shu sayt — Three.js va Next.js bilan qurilgan 3D kosmik sayohat.",
-        "tags": "Next.js · Three.js · R3F"
+        "title": "Yana ko'p loyihalar",
+        "desc": "Yangi loyihalar va texnik postlar Telegram kanalimda — kuzatib boring.",
+        "tags": "@tech_jadid →"
       }
     }
   },
   "education": {
     "planet": "EDMUNDS SAYYORASI",
-    "title": "Ta'lim va Kurslar",
+    "title": "Ta'lim va Faoliyat",
     "sub": "Plan A — bilimni keyingi avlodga uzatish. Men shu reja ustida ishlayman.",
     "stats": {
       "students": "o'quvchi",
@@ -74,21 +75,45 @@
       "years": "yil tajriba",
       "yearsValue": "5+"
     },
-    "items": {
-      "c1": {
-        "title": "Sun'iy Intellekt Asoslari",
-        "desc": "ML tushunchalari, Python bilan amaliy modellar, real loyihalar. (Placeholder)",
-        "level": "Boshlang'ich → O'rta"
+    "jobsTitle": "Qayerda dars beraman",
+    "jobs": {
+      "j1": {
+        "title": "Najot Ta'lim",
+        "role": "\"Sun'iy intellekt asoslari\" kursi ustozi",
+        "period": "hozir"
       },
-      "c2": {
-        "title": "Python Dasturlash",
-        "desc": "Noldan boshlab dasturlash: mantiq, algoritmlar, amaliy ilovalar. (Placeholder)",
-        "level": "Boshlang'ich"
+      "j2": {
+        "title": "Rahimov School",
+        "role": "Ustoz",
+        "period": "hozir"
       },
-      "c3": {
-        "title": "Robototexnika",
-        "desc": "Arduino, sensorlar, harakatlanuvchi robotlar — qo'l bilan yasab o'rganish. (Placeholder)",
-        "level": "Boshlang'ich → O'rta"
+      "j3": {
+        "title": "Robotronix MCHJ",
+        "role": "Ustoz va muhandis",
+        "period": "2024"
+      },
+      "j4": {
+        "title": "Robbit Kids MCHJ",
+        "role": "Ustoz",
+        "period": "2024"
+      }
+    },
+    "timelineTitle": "O'z ta'limim",
+    "timeline": {
+      "t1": {
+        "period": "2018–2020",
+        "place": "TATU FF Akademik Litseyi",
+        "field": "Aniq fanlar"
+      },
+      "t2": {
+        "period": "2020–2022",
+        "place": "Toshkent Davlat Texnika Universiteti",
+        "field": "Mexatronika va Robototexnika"
+      },
+      "t3": {
+        "period": "2022–2025",
+        "place": "Farg'ona Politexnika Instituti",
+        "field": "Sun'iy intellekt"
       }
     }
   },
@@ -101,15 +126,16 @@
     "contactTitle": "Bog'lanish",
     "contactSub": "Loyiha, hamkorlik yoki kurslar bo'yicha yozing:",
     "emailCta": "Xabar yozish",
+    "location": "Farg'ona, O'zbekiston",
     "socials": {
-      "github": "GitHub",
       "telegram": "Telegram",
-      "linkedin": "LinkedIn",
-      "youtube": "YouTube"
+      "channel": "Kanal: @tech_jadid",
+      "phone": "+998 93 222 50 70",
+      "email": "Email"
     }
   },
   "hud": {
-    "brand": "A.V. // ENDURANCE",
+    "brand": "A.Z. // ENDURANCE",
     "tars": {
       "s0": "Bu — Gargantua. Juda yaqinlashmang: deadline'lar 7 yilga cho'zilishi mumkin.",
       "s1": "Wormhole barqaror. Halollik darajasi: 90%.",
@@ -119,6 +145,16 @@
       "s5": "Tesseract. Xabar qoldiring — men uni to'g'ri vaqtga yetkazaman."
     },
     "tarsHumor": "Yumor: 75%",
+    "chatHint": "TARS bilan suhbatlashing",
+    "chatPlaceholder": "TARS'dan so'rang…",
+    "chatSend": "Yuborish",
+    "chatThinking": "TARS o'ylanmoqda…",
+    "chatError": "Aloqa uzildi. Qaytadan urinib ko'ring — halollik darajasi: 90%.",
+    "chatGreeting": "Salom! Men TARS — Abdulvositning AI yordamchisi. U haqida, loyihalari yoki kurslari haqida so'rang. Mikrofon tugmasini bosib turib, ovozda ham gapirishingiz mumkin.",
+    "chatMic": "Bosib turib gapiring",
+    "chatVoiceOn": "Ovozli javob yoqilgan",
+    "chatVoiceOff": "Ovozli javob o'chirilgan",
+    "chatClose": "Yopish",
     "timeTitle": "MILLER VAQTI",
     "timeSession": "Sessiya",
     "timeEarth": "Yerda o'tdi",
