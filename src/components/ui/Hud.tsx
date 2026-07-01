@@ -63,17 +63,80 @@ function AudioPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [missing, setMissing] = useState(false);
+  const userStoppedRef = useRef(false);
+  const startedRef = useRef(false);
+  const fadeRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const fadeTo = (target: number, ms: number) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (fadeRef.current) clearInterval(fadeRef.current);
+    const step = (target - audio.volume) / (ms / 100);
+    fadeRef.current = setInterval(() => {
+      const a = audioRef.current;
+      if (!a) return;
+      const next = a.volume + step;
+      if ((step > 0 && next >= target) || (step < 0 && next <= target)) {
+        a.volume = target;
+        if (fadeRef.current) clearInterval(fadeRef.current);
+      } else {
+        a.volume = next;
+      }
+    }, 100);
+  };
+
+  // Gently start the soundtrack after the visitor begins the journey.
+  // Browsers may block play() until a real gesture (click/key/touch),
+  // so scroll is the first attempt and gesture events are the fallback.
+  useEffect(() => {
+    const tryStart = async () => {
+      const audio = audioRef.current;
+      if (!audio || startedRef.current || userStoppedRef.current) return;
+      try {
+        audio.volume = 0;
+        await audio.play();
+        startedRef.current = true;
+        setPlaying(true);
+        fadeTo(0.75, 5000);
+        cleanup();
+      } catch {
+        /* blocked — wait for a stronger gesture */
+      }
+    };
+    const onScroll = () => {
+      if (window.scrollY > 40) tryStart();
+    };
+    const events: (keyof WindowEventMap)[] = ["pointerdown", "keydown", "touchend"];
+    const onGesture = () => {
+      if (window.scrollY > 40) tryStart();
+    };
+    const cleanup = () => {
+      window.removeEventListener("scroll", onScroll);
+      events.forEach((e) => window.removeEventListener(e, onGesture));
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    events.forEach((e) => window.addEventListener(e, onGesture));
+    return () => {
+      cleanup();
+      if (fadeRef.current) clearInterval(fadeRef.current);
+    };
+  }, []);
 
   const toggle = async () => {
     const audio = audioRef.current;
     if (!audio || missing) return;
     try {
       if (playing) {
+        userStoppedRef.current = true;
         audio.pause();
         setPlaying(false);
       } else {
+        userStoppedRef.current = false;
+        startedRef.current = true;
+        audio.volume = 0;
         await audio.play();
         setPlaying(true);
+        fadeTo(0.75, 1500);
       }
     } catch {
       setMissing(true);
@@ -86,7 +149,7 @@ function AudioPlayer() {
         ref={audioRef}
         src="/audio/interstellar.mp3"
         loop
-        preload="none"
+        preload="auto"
         onError={() => setMissing(true)}
       />
       <button
