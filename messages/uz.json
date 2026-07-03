@@ -60,6 +60,21 @@
         "title": "Yana ko'p loyihalar",
         "desc": "Yangi loyihalar va texnik postlar Telegram kanalimda — kuzatib boring.",
         "tags": "@tech_jadid →"
+      },
+      "p5": {
+        "title": "EduGeneration",
+        "desc": "Kurslar, shaxsiy kabinet va progress kuzatuvi bilan ta'lim platformasi.",
+        "tags": "Ta'lim · Next.js · Platforma"
+      },
+      "p6": {
+        "title": "AI Imtihon",
+        "desc": "Sun'iy intellekt yordamida test generatsiya qiladigan va darhol baholaydigan imtihonga tayyorgarlik platformasi.",
+        "tags": "AI · EdTech · Imtihon"
+      },
+      "p7": {
+        "title": "Sarbon Agency",
+        "desc": "Raqamli marketing va brending agentligi — mahalliy bizneslar uchun kreativ kampaniyalar va veb-taqdimot.",
+        "tags": "Agentlik · Brending · Marketing"
       }
     }
   },

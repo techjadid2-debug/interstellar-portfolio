@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { PostMeta } from "@/lib/blog";
-import { CONTACT } from "@/lib/site";
+import { CONTACT, PROJECT_LINKS } from "@/lib/site";
 
 function SectionShell({
   children,
@@ -95,7 +95,7 @@ export function AboutSection() {
 
 export function ProjectsSection() {
   const t = useTranslations("projects");
-  const items = ["p1", "p2", "p3", "p4"] as const;
+  const items = ["p1", "p2", "p3", "p5", "p6", "p7", "p4"] as const;
   return (
     <SectionShell align="right">
       <span className="planet-chip">{t("planet")}</span>
@@ -110,8 +110,9 @@ export function ProjectsSection() {
               <p className="mt-3 text-[0.65rem] tracking-[0.15em] text-[#f5b545]">{t(`items.${p}.tags`)}</p>
             </div>
           );
-          return p === "p4" ? (
-            <a key={p} href={CONTACT.channel} target="_blank" rel="noopener noreferrer">
+          const href = PROJECT_LINKS[p];
+          return href ? (
+            <a key={p} href={href} target="_blank" rel="noopener noreferrer">
               {card}
             </a>
           ) : (

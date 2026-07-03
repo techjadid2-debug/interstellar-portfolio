@@ -60,6 +60,21 @@
         "title": "Many more projects",
         "desc": "New projects and technical posts on my Telegram channel — follow along.",
         "tags": "@tech_jadid →"
+      },
+      "p5": {
+        "title": "EduGeneration",
+        "desc": "Education platform with courses, a personal dashboard, and progress tracking for learners.",
+        "tags": "Education · Next.js · Platform"
+      },
+      "p6": {
+        "title": "AI Imtihon",
+        "desc": "AI-powered exam prep platform that generates practice tests and grades them instantly.",
+        "tags": "AI · EdTech · Exam Prep"
+      },
+      "p7": {
+        "title": "Sarbon Agency",
+        "desc": "Digital marketing and branding agency — creative campaigns and web presence for local businesses.",
+        "tags": "Agency · Branding · Marketing"
       }
     }
   },
