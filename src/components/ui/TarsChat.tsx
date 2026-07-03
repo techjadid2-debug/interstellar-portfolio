@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { AnimatePresence, motion } from "framer-motion";
+import { useLocale, useTranslations } from "next-intl";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { prefersReducedMotion } from "@/lib/motion";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
 export default function TarsChat({ section }: { section: number }) {
   const t = useTranslations("hud");
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -21,7 +23,10 @@ export default function TarsChat({ section }: { section: number }) {
   voiceOnRef.current = voiceOn;
 
   useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
+    listRef.current?.scrollTo({
+      top: listRef.current.scrollHeight,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   }, [messages, loading, open]);
 
   const speak = async (text: string) => {
@@ -92,6 +97,7 @@ export default function TarsChat({ section }: { section: number }) {
         try {
           const form = new FormData();
           form.append("audio", blob, "voice.webm");
+          form.append("language", locale);
           const res = await fetch("/api/stt", { method: "POST", body: form });
           if (!res.ok) throw new Error("stt failed");
           const data = await res.json();
@@ -116,6 +122,7 @@ export default function TarsChat({ section }: { section: number }) {
 
   if (!open) {
     return (
+      <MotionConfig reducedMotion="user">
       <button onClick={() => setOpen(true)} className="hud-panel block max-w-64 px-3 py-2 text-left">
         <p className="font-display text-[0.55rem] tracking-[0.3em] text-[#7dd3fc]">
           TARS <span className="text-[#6b7487]">· {t("tarsHumor")}</span>
@@ -136,10 +143,12 @@ export default function TarsChat({ section }: { section: number }) {
           ▸ {t("chatHint")}
         </p>
       </button>
+      </MotionConfig>
     );
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <motion.div
       initial={{ opacity: 0, y: 16, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -207,6 +216,21 @@ export default function TarsChat({ section }: { section: number }) {
           onPointerDown={startRecording}
           onPointerUp={stopRecording}
           onPointerLeave={stopRecording}
+          onKeyDown={(e) => {
+            if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+              e.preventDefault();
+              startRecording();
+            }
+          }}
+          onKeyUp={(e) => {
+            if (e.key === " " || e.key === "Enter") {
+              e.preventDefault();
+              stopRecording();
+            }
+          }}
+          onBlur={stopRecording}
+          aria-pressed={recording}
+          aria-label={t("chatMic")}
           title={t("chatMic")}
           className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-colors ${
             recording
@@ -232,5 +256,6 @@ export default function TarsChat({ section }: { section: number }) {
         </button>
       </form>
     </motion.div>
+    </MotionConfig>
   );
 }

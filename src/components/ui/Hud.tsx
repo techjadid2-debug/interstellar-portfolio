@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useJourney } from "@/store/useJourney";
 import { SECTION_COUNT } from "@/components/canvas/journey";
+import { prefersReducedMotion } from "@/lib/motion";
 import TarsChat from "./TarsChat";
 
 // Miller's planet: 1 hour = 7 Earth years.
@@ -92,6 +93,7 @@ function AudioPlayer() {
     const tryStart = async () => {
       const audio = audioRef.current;
       if (!audio || startedRef.current || userStoppedRef.current) return;
+      if (prefersReducedMotion()) return; // no autoplay — manual toggle still works
       try {
         audio.volume = 0;
         await audio.play();
@@ -149,7 +151,7 @@ function AudioPlayer() {
         ref={audioRef}
         src="/audio/interstellar.mp3"
         loop
-        preload="auto"
+        preload="none"
         onError={() => setMissing(true)}
       />
       <button
@@ -183,7 +185,10 @@ function NavDots({ section }: { section: number }) {
   const t = useTranslations("hud");
   const go = (i: number) => {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({ top: (i / (SECTION_COUNT - 1)) * max, behavior: "smooth" });
+    window.scrollTo({
+      top: (i / (SECTION_COUNT - 1)) * max,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
   };
   return (
     <div className="flex flex-col items-end gap-3">

@@ -16,10 +16,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "bad_audio" }, { status: 400 });
   }
 
+  // Allowlist the client-provided locale; never forward raw input upstream.
+  const language = form.get("language") === "en" ? "en" : "uz";
+
   const upstream = new FormData();
   upstream.append("file", audio, "voice.webm");
   upstream.append("model", "whisper-large-v3");
-  upstream.append("language", "uz");
+  upstream.append("language", language);
   upstream.append("response_format", "json");
 
   const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {

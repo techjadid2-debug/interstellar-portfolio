@@ -2,13 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { PostMeta } from "@/lib/blog";
-
-const CONTACT = {
-  email: "zokirjonovabdulvosit002@gmail.com",
-  phone: "+998932225070",
-  telegram: "https://t.me/fibotai",
-  channel: "https://t.me/tech_jadid",
-};
+import { CONTACT } from "@/lib/site";
 
 function SectionShell({
   children,

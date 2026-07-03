@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getPost, getPosts } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
 
 export function generateStaticParams() {
   const slugs = new Set<string>();
@@ -11,6 +13,36 @@ export function generateStaticParams() {
     for (const post of getPosts(locale)) slugs.add(post.slug);
   }
   return Array.from(slugs, (slug) => ({ slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const post = getPost(locale, slug);
+  if (!post) return {};
+
+  const languages: Record<string, string> = {};
+  for (const l of routing.locales) {
+    if (getPost(l, slug)) languages[l] = `/${l}/blog/${slug}`;
+  }
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date ? new Date(post.date).toISOString() : undefined,
+    },
+    alternates: {
+      canonical: `/${locale}/blog/${slug}`,
+      languages,
+    },
+  };
 }
 
 export default async function BlogPostPage({
@@ -24,8 +56,26 @@ export default async function BlogPostPage({
   const post = getPost(locale, slug);
   if (!post) notFound();
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    inLanguage: locale,
+    url: `${SITE_URL}/${locale}/blog/${slug}`,
+    image: `${SITE_URL}/${locale}/blog/${slug}/opengraph-image`,
+    author: { "@type": "Person", name: "Abdulvosit Zokirjonov" },
+  };
+
   return (
     <div className="starry-static min-h-screen px-6 py-20 md:px-16 lg:px-32">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <article className="mx-auto max-w-2xl">
         <Link
           href="/blog"

@@ -185,5 +185,16 @@
   "footer": {
     "note": "Built among the stars · Next.js + Three.js",
     "rights": "All rights reserved."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "COORDINATES UNKNOWN",
+    "desc": "This page lies in uncharted space. Return to the Endurance.",
+    "home": "Back to home"
+  },
+  "error": {
+    "title": "SYSTEMS MALFUNCTION",
+    "desc": "An unexpected error occurred. TARS is ready to restart the systems.",
+    "retry": "Try again"
   }
 }

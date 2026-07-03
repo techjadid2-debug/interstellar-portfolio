@@ -185,5 +185,16 @@
   "footer": {
     "note": "Yulduzlar orasida qurilgan · Next.js + Three.js",
     "rights": "Barcha huquqlar himoyalangan."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "KOORDINATALAR NOMA'LUM",
+    "desc": "Bu sahifa koinotning xaritalanmagan hududida. Endurance kemasiga qayting.",
+    "home": "Bosh sahifaga qaytish"
+  },
+  "error": {
+    "title": "TIZIMLARDA NOSOZLIK",
+    "desc": "Kutilmagan xatolik yuz berdi. TARS tizimlarni qayta ishga tushirishga tayyor.",
+    "retry": "Qayta urinish"
   }
 }
