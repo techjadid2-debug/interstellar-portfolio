@@ -12,8 +12,14 @@ export const CONTACT = {
 };
 
 export const PROJECT_LINKS: Record<string, string> = {
-  p4: CONTACT.channel,
+  p1: "https://chaqimchi.uz",
+  p4: "https://vizora.uz",
   p5: "https://edu-generation.vercel.app/account",
   p6: "https://ai-imtihon.vercel.app/",
   p7: "https://www.sarbon-agency.uz/",
+};
+
+export const PROJECT_IMAGES: Record<string, string> = {
+  p1: "/images/projects/chaqimchi.jpg",
+  p4: "/images/projects/vizora.webp",
 };

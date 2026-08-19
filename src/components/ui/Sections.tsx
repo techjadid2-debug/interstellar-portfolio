@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { PostMeta } from "@/lib/blog";
-import { CONTACT, PROJECT_LINKS } from "@/lib/site";
+import { CONTACT, PROJECT_IMAGES, PROJECT_LINKS } from "@/lib/site";
 
 function SectionShell({
   children,
@@ -103,11 +103,25 @@ export function ProjectsSection() {
       <p className="mt-3 text-sm italic text-[#9aa3b5]">{t("sub")}</p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {items.map((p) => {
+          const image = PROJECT_IMAGES[p];
           const card = (
-            <div className="glass-card h-full p-5">
-              <h3 className="font-display text-sm font-semibold text-white">{t(`items.${p}.title`)}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#c8cdd8]">{t(`items.${p}.desc`)}</p>
-              <p className="mt-3 text-[0.65rem] tracking-[0.15em] text-[#f5b545]">{t(`items.${p}.tags`)}</p>
+            <div className="glass-card h-full overflow-hidden p-0">
+              {image ? (
+                <div className="relative aspect-video w-full overflow-hidden">
+                  <Image
+                    src={image}
+                    alt={t(`items.${p}.title`)}
+                    fill
+                    sizes="(min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
+              <div className="p-5">
+                <h3 className="font-display text-sm font-semibold text-white">{t(`items.${p}.title`)}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#c8cdd8]">{t(`items.${p}.desc`)}</p>
+                <p className="mt-3 text-[0.65rem] tracking-[0.15em] text-[#f5b545]">{t(`items.${p}.tags`)}</p>
+              </div>
             </div>
           );
           const href = PROJECT_LINKS[p];
