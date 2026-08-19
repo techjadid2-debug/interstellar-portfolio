@@ -75,6 +75,11 @@
         "title": "Sarbon Agency",
         "desc": "Raqamli marketing va brending agentligi — mahalliy bizneslar uchun kreativ kampaniyalar va veb-taqdimot.",
         "tags": "Agentlik · Brending · Marketing"
+      },
+      "p8": {
+        "title": "ONE CORE",
+        "desc": "Godot 4 da yaratilgan 2D puzzle-platformer: Piko va Atlas bitta energiya yadrosini almashib, avariyaga uchragan atom stansiyasidan 10 level orqali evakuatsiya bo'ladi. Web, PWA va Telegram Mini App.",
+        "tags": "Godot 4 · O'yin · Telegram Mini App"
       }
     }
   },

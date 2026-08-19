@@ -95,7 +95,7 @@ export function AboutSection() {
 
 export function ProjectsSection() {
   const t = useTranslations("projects");
-  const items = ["p1", "p2", "p3", "p5", "p6", "p7", "p4"] as const;
+  const items = ["p1", "p8", "p2", "p3", "p5", "p6", "p7", "p4"] as const;
   return (
     <SectionShell align="right">
       <span className="planet-chip">{t("planet")}</span>

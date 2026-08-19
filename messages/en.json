@@ -75,6 +75,11 @@
         "title": "Sarbon Agency",
         "desc": "Digital marketing and branding agency — creative campaigns and web presence for local businesses.",
         "tags": "Agency · Branding · Marketing"
+      },
+      "p8": {
+        "title": "ONE CORE",
+        "desc": "A 2D puzzle-platformer built in Godot 4: Piko and Atlas pass a single power core between them to escape a failing nuclear plant across 10 levels. Web, PWA, and Telegram Mini App.",
+        "tags": "Godot 4 · Game · Telegram Mini App"
       }
     }
   },
