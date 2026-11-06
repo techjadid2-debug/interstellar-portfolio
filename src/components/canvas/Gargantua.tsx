@@ -45,12 +45,17 @@ const DISK_FRAGMENT = /* glsl */ `
 
     float glow = (0.55 + 0.75 * n) * (0.7 + 0.6 * n2);
     // Relativistic beaming approximation: one side blazes brighter.
-    float doppler = 1.0 + 0.6 * (vPos.x / max(r, 0.001));
+    float side = vPos.x / max(r, 0.001);
+    float doppler = 1.0 + 0.7 * side;
+    col = mix(col, col * vec3(0.9, 0.95, 1.15), clamp(side, 0.0, 1.0) * 0.35);
+    col = mix(col, col * vec3(1.1, 0.8, 0.6), clamp(-side, 0.0, 1.0) * 0.35);
     float edge = smoothstep(0.0, 0.07, rn) * (1.0 - smoothstep(0.78, 1.0, rn));
-    float heat = mix(2.1, 0.9, rn);
+    float heat = mix(3.2, 0.7, pow(rn, 0.8));
 
     float alpha = clamp(edge * glow, 0.0, 1.0);
-    gl_FragColor = vec4(col * glow * doppler * heat * alpha, alpha);
+    gl_FragColor = vec4(col * glow * doppler * heat, alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
   }
 `;
 
@@ -73,18 +78,25 @@ const HALO_FRAGMENT = /* glsl */ `
     float theta = atan(vPos.y, vPos.x);
     float flicker = 0.85 + 0.3 * fbm2(vec2(cos(theta), sin(theta)) * 2.0 + uTime * 0.15);
 
-    float ring = exp(-pow((r - 2.18) * 5.5, 2.0)) * 2.6;
+    float ringWidth = max(fwidth(r) * 1.5, 0.028);
+    float ring = exp(-pow((r - 2.06) / (0.055 + ringWidth), 2.0)) * 1.8;
     float outer = exp(-pow((r - 2.75) * 4.0, 2.0)) * 0.5;
     float haze = exp(-max(r - 2.0, 0.0) * 1.4) * 0.35 * step(2.0, r);
 
-    float intensity = (ring + outer + haze) * flicker;
+    float ellipse = length(vec2(vPos.x, vPos.y * 1.6));
+    float arc = exp(-pow((ellipse - 3.55) * 4.0, 2.0));
+    arc *= smoothstep(0.65, 1.8, abs(vPos.y));
+    arc *= 0.5 + 0.4 * fbm2(vec2(vPos.x * 3.0 + uTime * 0.4, vPos.y * 14.0));
+    float intensity = (ring * 1.2 + outer * 0.3 + haze * 0.35 + arc * 0.55) * flicker;
     vec3 col = mix(vec3(1.0, 0.62, 0.2), vec3(1.0, 0.93, 0.8), clamp(ring * 0.4, 0.0, 1.0));
     float alpha = clamp(intensity, 0.0, 1.0);
     gl_FragColor = vec4(col * intensity, alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
   }
 `;
 
-export default function Gargantua() {
+export default function Gargantua({ medium }: { medium: boolean }) {
   const diskMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
@@ -110,11 +122,12 @@ export default function Gargantua() {
       }),
     []
   );
-  const haloRef = useRef<THREE.Mesh>(null);
+  const haloRef = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>>(null);
+  const diskRef = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>>(null);
 
   useFrame((state) => {
-    diskMat.uniforms.uTime.value = state.clock.elapsedTime;
-    haloMat.uniforms.uTime.value = state.clock.elapsedTime;
+    if (diskRef.current) diskRef.current.material.uniforms.uTime.value = state.clock.elapsedTime;
+    if (haloRef.current) haloRef.current.material.uniforms.uTime.value = state.clock.elapsedTime;
     haloRef.current?.quaternion.copy(state.camera.quaternion);
   });
 
@@ -124,13 +137,13 @@ export default function Gargantua() {
         <sphereGeometry args={[2, 48, 48]} />
         <meshBasicMaterial color="#000000" />
       </mesh>
-      <mesh rotation={[Math.PI / 2 - 0.16, 0, 0]} material={diskMat}>
-        <ringGeometry args={[2.5, 7, 128, 4]} />
+      <mesh ref={diskRef} rotation={[Math.PI / 2 - 0.16, 0, 0]} material={diskMat}>
+        <ringGeometry args={[2.5, 7, medium ? 96 : 256, 6]} />
       </mesh>
       <mesh ref={haloRef} material={haloMat}>
-        <planeGeometry args={[7, 7]} />
+        <planeGeometry args={[13, 10]} />
       </mesh>
-      <pointLight color="#f5b545" intensity={40} distance={60} decay={1.8} />
+      <pointLight color="#f5b545" intensity={70} distance={45} decay={2} />
     </group>
   );
 }

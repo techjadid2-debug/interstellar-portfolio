@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPost, getPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
+import { FEATURED_PROJECTS } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [
@@ -38,5 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  for (const project of FEATURED_PROJECTS) {
+    for (const locale of ["uz", "en"]) entries.push({
+      url: `${SITE_URL}/${locale}/projects/${project.slug}`,
+      changeFrequency: "monthly", priority: 0.8,
+      alternates: { languages: { uz: `${SITE_URL}/uz/projects/${project.slug}`, en: `${SITE_URL}/en/projects/${project.slug}` } },
+    });
+  }
   return entries;
 }

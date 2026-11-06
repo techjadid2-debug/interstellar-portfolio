@@ -1,58 +1,24 @@
 "use client";
-
-import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
-import {
-  SECTION_COUNT,
-  sampleCameraPosition,
-  sampleCameraTarget,
-  scrollState,
-} from "./journey";
-import { useJourney } from "@/store/useJourney";
-
+import { sampleCameraPosition, sampleCameraTarget, scrollState } from "./journey";
 const pos = new THREE.Vector3();
 const target = new THREE.Vector3();
-
+const BASE_FOV = 52;
 export default function CameraRig() {
-  const lastSection = useRef(0);
-  const reducedMotion = useReducedMotion();
-
   useFrame((state, dt) => {
-    const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    scrollState.target = max > 0 ? window.scrollY / max : 0;
-    if (reducedMotion) {
-      scrollState.current = scrollState.target;
-    } else {
-      scrollState.current +=
-        (scrollState.target - scrollState.current) * Math.min(1, dt * 2.5);
-    }
-
+    scrollState.current = THREE.MathUtils.damp(scrollState.current, scrollState.target, 4, Math.min(dt, 0.1));
     const t = scrollState.current;
     sampleCameraPosition(t, pos);
     sampleCameraTarget(t, target);
-
-    if (!reducedMotion) {
-      // Subtle zero-g drift so the ship never feels frozen.
-      const e = state.clock.elapsedTime;
-      pos.x += Math.sin(e * 0.31) * 0.06;
-      pos.y += Math.cos(e * 0.23) * 0.05;
-    }
-
-    state.camera.position.copy(pos);
-    state.camera.lookAt(target);
-
-    const section = Math.min(
-      SECTION_COUNT - 1,
-      Math.max(0, Math.round(scrollState.target * (SECTION_COUNT - 1)))
-    );
-    if (section !== lastSection.current) {
-      lastSection.current = section;
-      useJourney.getState().setSection(section);
-    }
+    pos.y += Math.sin(state.clock.elapsedTime * 0.2) * 0.025;
+    state.camera.position.copy(pos); state.camera.lookAt(target);
+    // Inside the wormhole: a slow roll and a wider field of view sell the speed.
+    const inside = THREE.MathUtils.smoothstep(t, 0.19, 0.25) * (1 - THREE.MathUtils.smoothstep(t, 0.31, 0.37));
+    if (inside > 0) state.camera.rotateZ(Math.sin(state.clock.elapsedTime * 0.5) * 0.07 * inside);
+    const camera = state.camera as THREE.PerspectiveCamera;
+    const fov = BASE_FOV + 9 * inside;
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
   });
-
   return null;
 }

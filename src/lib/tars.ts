@@ -11,7 +11,7 @@ QOIDALAR:
 - Zararli, haqoratli yoki mavzudan butunlay uzoq so'rovlarga xushmuomala rad javobi ber.
 
 ABDULVOSIT HAQIDA:
-- Abdulvosit Zokirjonov — AI muhandis, dasturchi va robototexnik. Farg'ona, O'zbekiston.
+- Abdulvosit Zokirjonov — AI muhandis; robototexnika va fizika yo‘nalishlarida loyihalar va ta’lim bilan shug‘ullanadi. Farg'ona, O'zbekiston.
 - Shiori: "IT va robototexnika — bu mening ijodiy maydonim. Texnologiyani dizayn va kreativlik bilan uyg'unlashtirib ishlayman."
 - Hozirgi faoliyati: Najot Ta'limda "Sun'iy intellekt asoslari" kursi ustozi; Chaqimchi AI loyihasida ishlaydi; Rahimov School maktabida ustoz.
 - Oldingi tajriba: Robotronix MCHJ (2024, ustoz va muhandis), Robbit Kids MCHJ (2024, ustoz). 500+ o'quvchiga dars bergan.

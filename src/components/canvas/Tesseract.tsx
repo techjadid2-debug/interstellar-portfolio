@@ -1,95 +1,44 @@
 "use client";
-
 import { useEffect, useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { POS } from "./journey";
-
-const GRID = 4;
-const CELL = 7;
-const THICKNESS = 0.035;
-
-export default function Tesseract() {
-  const groupRef = useRef<THREE.Group>(null);
-  const edgesRef = useRef<THREE.InstancedMesh>(null);
-  const booksRef = useRef<THREE.InstancedMesh>(null);
-
-  const edgeMat = useMemo(() => {
-    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.75, 0.48, 0.16) });
-    m.toneMapped = false;
-    return m;
-  }, []);
-  const bookMat = useMemo(() => {
-    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.9, 0.6, 0.22) });
-    m.toneMapped = false;
-    return m;
-  }, []);
-
-  const { edgeMatrices, bookMatrices } = useMemo(() => {
-    const dummy = new THREE.Object3D();
-    const edges: THREE.Matrix4[] = [];
-    const half = ((GRID - 1) * CELL) / 2;
-    const s = CELL;
-
-    for (let x = 0; x < GRID; x++)
-      for (let y = 0; y < GRID; y++)
-        for (let z = 0; z < GRID; z++) {
-          const cx = x * CELL - half;
-          const cy = y * CELL - half;
-          const cz = z * CELL - half;
-          const h = s / 2;
-          const defs: [number, number, number, number, number, number][] = [];
-          for (const a of [-h, h])
-            for (const b of [-h, h]) {
-              defs.push([0, a, b, s, THICKNESS, THICKNESS]);
-              defs.push([a, 0, b, THICKNESS, s, THICKNESS]);
-              defs.push([a, b, 0, THICKNESS, THICKNESS, s]);
-            }
-          for (const [ox, oy, oz, sx, sy, sz] of defs) {
-            dummy.position.set(cx + ox, cy + oy, cz + oz);
-            dummy.scale.set(sx, sy, sz);
-            dummy.rotation.set(0, 0, 0);
-            dummy.updateMatrix();
-            edges.push(dummy.matrix.clone());
-          }
-        }
-
-    const books: THREE.Matrix4[] = [];
-    const rng = () => (Math.random() - 0.5) * (GRID * CELL - 2);
-    for (let i = 0; i < 140; i++) {
-      dummy.position.set(rng(), rng(), rng());
-      dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-      dummy.scale.set(0.32, 0.5, 0.08);
-      dummy.updateMatrix();
-      books.push(dummy.matrix.clone());
+const VERTICES=Array.from({length:16},(_,i)=>[0,1,2,3].map(bit=>(i>>bit)&1?1:-1));
+const HYPER_EDGES=VERTICES.flatMap((_,i)=>[0,1,2,3].filter(bit=>!(i&(1<<bit))).map(bit=>[i,i|(1<<bit)]));
+function seeded(seed:number){let value=seed;return()=>{value=(Math.imul(value,1664525)+1013904223)>>>0;return value/4294967296;};}
+export default function Tesseract(){
+ const root=useRef<THREE.Group>(null);const edges=useRef<THREE.InstancedMesh>(null);const shelves=useRef<THREE.InstancedMesh>(null);const books=useRef<THREE.InstancedMesh>(null);const hyper=useRef<THREE.LineSegments>(null);
+ const data=useMemo(()=>{
+   const edge:THREE.Matrix4[]=[],shelf:THREE.Matrix4[]=[],book:THREE.Matrix4[]=[];const d=new THREE.Object3D();const rng=seeded(4217);
+   const matrix=(p:number[],s:number[])=>{d.position.set(p[0],p[1],p[2]);d.scale.set(s[0],s[1],s[2]);d.updateMatrix();return d.matrix.clone();};
+   for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+    const cx=x*5,cy=y*5,cz=z*5,h=2.5;
+    for(const a of[-h,h])for(const b of[-h,h]){edge.push(matrix([cx,cy+a,cz+b],[5,.025,.025]),matrix([cx+a,cy,cz+b],[.025,5,.025]),matrix([cx+a,cy+b,cz],[.025,.025,5]));}
+    if(z===0)continue;
+    for(let row=0;row<3;row++){
+     const yy=cy-1.8+row*1.3;shelf.push(matrix([cx,yy,cz],[4.5,.07,.65]));
+     for(let b=0;b<10;b++){const height=.55+rng()*.5;book.push(matrix([cx-2+b*.43,yy+height/2+.04,cz],[.2+rng()*.13,height,.36+rng()*.12]));}
     }
-    return { edgeMatrices: edges, bookMatrices: books };
-  }, []);
-
-  useEffect(() => {
-    edgeMatrices.forEach((m, i) => edgesRef.current?.setMatrixAt(i, m));
-    bookMatrices.forEach((m, i) => booksRef.current?.setMatrixAt(i, m));
-    if (edgesRef.current) edgesRef.current.instanceMatrix.needsUpdate = true;
-    if (booksRef.current) booksRef.current.instanceMatrix.needsUpdate = true;
-  }, [edgeMatrices, bookMatrices]);
-
-  useFrame((state, dt) => {
-    if (groupRef.current) {
-      groupRef.current.rotation.y += dt * 0.02;
-      groupRef.current.rotation.x += dt * 0.006;
-    }
-    const pulse = 0.85 + 0.15 * Math.sin(state.clock.elapsedTime * 1.4);
-    edgeMat.color.setRGB(0.75 * pulse, 0.48 * pulse, 0.16 * pulse);
-  });
-
-  return (
-    <group ref={groupRef} position={POS.tesseract}>
-      <instancedMesh ref={edgesRef} args={[undefined, undefined, edgeMatrices.length]} material={edgeMat}>
-        <boxGeometry args={[1, 1, 1]} />
-      </instancedMesh>
-      <instancedMesh ref={booksRef} args={[undefined, undefined, bookMatrices.length]} material={bookMat}>
-        <boxGeometry args={[1, 1, 1]} />
-      </instancedMesh>
-    </group>
-  );
+   }
+   return{edge,shelf,book};
+ },[]);
+ const hyperGeometry=useMemo(()=>{const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(new Float32Array(HYPER_EDGES.length*6),3));return g;},[]);
+ useEffect(()=>{
+  data.edge.forEach((m,i)=>edges.current?.setMatrixAt(i,m));data.shelf.forEach((m,i)=>shelves.current?.setMatrixAt(i,m));
+  const colors=["#bda47e","#5d8295","#876b54","#b9b6a3","#485d70","#7a4a3a","#9aa58c","#3f4f66"];
+  data.book.forEach((m,i)=>{books.current?.setMatrixAt(i,m);books.current?.setColorAt(i,new THREE.Color(colors[i%colors.length]));});
+  for(const ref of[edges,shelves,books])if(ref.current){ref.current.instanceMatrix.needsUpdate=true;if(ref.current.instanceColor)ref.current.instanceColor.needsUpdate=true;ref.current.computeBoundingSphere();}
+ },[data]);
+ useFrame(state=>{
+  const t=state.clock.elapsedTime*.07;if(root.current)root.current.rotation.y=Math.sin(t)*.045;
+  if(!hyper.current)return;const attr=hyper.current.geometry.getAttribute("position") as THREE.BufferAttribute;
+  const projected=VERTICES.map(([x,y,z,w])=>{const xx=x*Math.cos(t)-w*Math.sin(t),ww=x*Math.sin(t)+w*Math.cos(t);const k=3/(3-ww);return[xx*k*1.3,y*k*1.3,z*k*1.3];});
+  HYPER_EDGES.forEach(([a,b],i)=>{attr.setXYZ(i*2,...projected[a] as [number,number,number]);attr.setXYZ(i*2+1,...projected[b] as [number,number,number]);});attr.needsUpdate=true;
+ });
+ return <group ref={root} position={POS.tesseract}>
+  <instancedMesh ref={edges} args={[undefined,undefined,data.edge.length]}><boxGeometry/><meshStandardMaterial color="#b79669" emissive="#af7833" emissiveIntensity={.9} metalness={.6} roughness={.35}/></instancedMesh>
+  <instancedMesh ref={shelves} args={[undefined,undefined,data.shelf.length]}><boxGeometry/><meshStandardMaterial color="#4d3c2d" metalness={.15} roughness={.85}/></instancedMesh>
+  <instancedMesh ref={books} args={[undefined,undefined,data.book.length]}><boxGeometry/><meshStandardMaterial roughness={.85}/></instancedMesh>
+  <lineSegments ref={hyper} geometry={hyperGeometry} frustumCulled={false}><lineBasicMaterial color="#f5c276" transparent opacity={.6}/></lineSegments>
+ </group>;
 }

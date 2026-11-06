@@ -1,63 +1,26 @@
 "use client";
-
-import { useMemo, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { sampleCameraPosition, scrollState } from "./journey";
-
-const pos = new THREE.Vector3();
-const ahead = new THREE.Vector3();
-
-const MODULE_COUNT = 12;
-
+import { Indicator } from "./ShipParts";
+import { ModelSlot, useModel } from "./Model";
+import { useJourney } from "@/store/useJourney";
+function EnduranceModel() {
+  const scene = useModel("endurance");
+  const ring = useRef<THREE.Object3D | null>(null);
+  useEffect(() => { ring.current = scene.getObjectByName("rotating-ring") ?? null; }, [scene]);
+  useFrame((_, dt) => { if (ring.current) ring.current.rotation.z += dt * 0.065; });
+  return <primitive object={scene} />;
+}
 export default function Endurance() {
-  const groupRef = useRef<THREE.Group>(null);
-  const ringRef = useRef<THREE.Group>(null);
-
-  const modules = useMemo(
-    () =>
-      Array.from({ length: MODULE_COUNT }, (_, i) => {
-        const angle = (i / MODULE_COUNT) * Math.PI * 2;
-        return {
-          position: [Math.cos(angle) * 1.3, Math.sin(angle) * 1.3, 0] as [number, number, number],
-          rotation: [0, 0, angle] as [number, number, number],
-        };
-      }),
-    []
-  );
-
-  useFrame((_, dt) => {
-    if (!groupRef.current) return;
-    // Fly slightly ahead of the camera along the same journey path.
-    const t = THREE.MathUtils.clamp(scrollState.current + 0.045, 0, 1);
-    sampleCameraPosition(t, pos);
-    sampleCameraPosition(Math.min(t + 0.02, 1), ahead);
-    groupRef.current.position.copy(pos);
-    if (ahead.distanceToSquared(pos) > 0.0001) groupRef.current.lookAt(ahead);
-    if (ringRef.current) ringRef.current.rotation.z += dt * 0.7;
+  const ship = useRef<THREE.Group>(null);
+  // Narrow screens: bring the ship toward the centre and below the intro text.
+  const mobile = useJourney((s) => s.mobile);
+  useFrame((state) => {
+    if (ship.current) ship.current.rotation.y = -0.35 + Math.sin(state.clock.elapsedTime * 0.13) * 0.12;
   });
-
-  return (
-    <group ref={groupRef} scale={0.45}>
-      <group ref={ringRef}>
-        {modules.map((m, i) => (
-          <mesh key={i} position={m.position} rotation={m.rotation}>
-            <boxGeometry args={[0.42, 0.28, 0.55]} />
-            <meshStandardMaterial color="#cfd6dd" metalness={0.6} roughness={0.4} />
-          </mesh>
-        ))}
-        {[0, Math.PI / 2].map((a, i) => (
-          <mesh key={i} rotation={[0, 0, a]}>
-            <cylinderGeometry args={[0.035, 0.035, 2.6, 8]} />
-            <meshStandardMaterial color="#9aa3ad" metalness={0.5} roughness={0.5} />
-          </mesh>
-        ))}
-      </group>
-      <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.16, 0.16, 0.6, 16]} />
-        <meshStandardMaterial color="#e3e8ec" metalness={0.55} roughness={0.35} />
-      </mesh>
-      <pointLight color="#cfe4ff" intensity={1.2} distance={6} decay={2} />
-    </group>
-  );
+  return <group ref={ship} position={mobile ? [1.1, -4.1, -16] : [5, -2, -16]} rotation={[0.35, -0.35, -0.23]} scale={mobile ? 0.5 : 0.6}>
+    <ModelSlot name="endurance"><EnduranceModel /></ModelSlot>
+    <Indicator position={[0, 1.08, 0.2]} color="#f5b545" />
+  </group>;
 }

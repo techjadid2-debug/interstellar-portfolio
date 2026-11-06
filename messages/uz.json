@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Abdulvosit Zokirjonov — AI Engineer · Dasturchi · Robototexnik",
+    "title": "Abdulvosit Zokirjonov — AI · Robotics · Physics",
     "description": "Abdulvosit Zokirjonovning Interstellar uslubidagi 3D portfoliosi: sun'iy intellekt, robototexnika va dasturlash bo'yicha loyihalar hamda ta'lim."
   },
   "hero": {
     "greeting": "KOSMIK SAYOHATGA XUSH KELIBSIZ",
     "name": "ABDULVOSIT",
     "surname": "ZOKIRJONOV",
-    "tagline": "AI Engineer · Dasturchi · Robototexnik",
-    "sub": "IT va robototexnika — bu mening ijodiy maydonim. Texnologiyani dizayn va kreativlik bilan uyg'unlashtirib ishlayman. Va bularni o'quvchilarimga o'rgataman.",
+    "tagline": "AI Engineering · Robototexnika · Fizika",
+    "sub": "Sun’iy intellekt, robototexnika va fizikani amaliy loyihalar hamda ta’limda birlashtiraman.",
     "quote": "“Biz javobni yulduzlar orasidan topamiz.”",
     "scroll": "Sayohatni boshlash uchun pastga aylantiring"
   },
@@ -80,6 +80,16 @@
         "title": "ONE CORE",
         "desc": "Godot 4 da yaratilgan 2D puzzle-platformer: Piko va Atlas bitta energiya yadrosini almashib, avariyaga uchragan atom stansiyasidan 10 level orqali evakuatsiya bo'ladi. Web, PWA va Telegram Mini App.",
         "tags": "Godot 4 · O'yin · Telegram Mini App"
+      },
+      "p9": {
+        "title": "ENES Monitoring",
+        "desc": "Do'konlar uchun AI kamera analitikasi: mijozlar oqimini sanaydi, issiqlik xaritasi tuzadi, kassa navbatini kuzatadi va Telegram orqali ogohlantiradi — video egasining NVR'ida qoladi, bulutga faqat analitika ketadi.",
+        "tags": "Computer Vision · Do'kon analitikasi · SaaS"
+      },
+      "p10": {
+        "title": "Milliy Test Bot",
+        "desc": "Milliy sertifikat imtihoniga tayyorlovchi Telegram bot: testlar, vaqtli jonli sinov va AI yordamida esse tahlili hamda fikr-mulohaza — to'g'ridan-to'g'ri Telegram ichida (@milliytest2_bot).",
+        "tags": "Telegram Bot · EdTech · AI"
       }
     }
   },
@@ -170,7 +180,7 @@
     "chatSend": "Yuborish",
     "chatThinking": "TARS o'ylanmoqda…",
     "chatError": "Aloqa uzildi. Qaytadan urinib ko'ring — halollik darajasi: 90%.",
-    "chatGreeting": "Salom! Men TARS — Abdulvositning AI yordamchisi. U haqida, loyihalari yoki kurslari haqida so'rang. Mikrofon tugmasini bosib turib, ovozda ham gapirishingiz mumkin.",
+    "chatGreeting": "Salom! Men TARS — Abdulvositning yordamchisi. Loyihalar, mutaxassislik yoki ta’lim haqida so‘rang.",
     "chatMic": "Bosib turib gapiring",
     "chatVoiceOn": "Ovozli javob yoqilgan",
     "chatVoiceOff": "Ovozli javob o'chirilgan",
@@ -183,7 +193,7 @@
     "timeHours": "soat",
     "audioPlay": "Musiqani yoqish",
     "audioPause": "Musiqani o'chirish",
-    "audioMissing": "Trek topilmadi — public/audio/interstellar.mp3 faylini qo'shing",
+    "audioMissing": "Musiqa hozir mavjud emas.",
     "nav": {
       "s0": "Gargantua",
       "s1": "Wormhole",
@@ -216,5 +226,103 @@
     "title": "TIZIMLARDA NOSOZLIK",
     "desc": "Kutilmagan xatolik yuz berdi. TARS tizimlarni qayta ishga tushirishga tayyor.",
     "retry": "Qayta urinish"
+  },
+  "interface": {
+    "skip": "Kontentga o‘tish",
+    "menu": "Menyu",
+    "navExpertise": "Mutaxassislik",
+    "navProjects": "Loyihalar",
+    "navEducation": "Tajriba va ta’lim",
+    "navBlog": "Blog",
+    "navContact": "Bog‘lanish",
+    "viewProjects": "Loyihalarni ko‘rish",
+    "viewExperience": "Tajriba va ta’lim",
+    "featured": "Tanlangan ishlar",
+    "otherProjects": "Boshqa loyihalar",
+    "demo": "Demoni ochish",
+    "details": "Loyiha haqida",
+    "backProjects": "Loyihalarga qaytish",
+    "quality": "Sahna sifati",
+    "auto": "Avto",
+    "high": "Yuqori",
+    "lite": "Yengil",
+    "sceneFallback": "3D hozir ishlamadi. Yengil ko‘rinishda davom etishingiz mumkin.",
+    "autoLite": "Qurilma tezligi uchun sahna yengil ko‘rinishga o‘tdi. Yuqori sifatni qo‘lda tanlashingiz mumkin.",
+    "reduced": "Harakatni kamaytirish sozlamasi faol.",
+    "qualityHint": "Yengil rejimda sahna statik ko‘rinadi.",
+    "signal": "G‘oyadan amaliy yechimgacha",
+    "location": "Farg‘ona, O‘zbekiston",
+    "focus": "Uch yo‘nalish. Bitta ijodiy maydon.",
+    "contactLead": "Keyingi g‘oyani birga muhokama qilamiz.",
+    "telegramCta": "Telegram orqali yozish",
+    "workTitle": "Muhandislik faoliyati",
+    "workRole": "Chaqimchi AI loyihasida ishlayman — kamera asosidagi AI nazorat platformasi.",
+    "modelNote": "Interaktiv ilmiy maket",
+    "staticNote": "3D maketni ko‘rish uchun sahna sifatini “Yuqori”ga o‘zgartiring.",
+    "outbound": "yangi oynada"
+  },
+  "expertise": {
+    "title": "Bilimdan ishlaydigan tizimgacha",
+    "intro": "Sun’iy intellekt, robototexnika va fizikani amaliy loyihalar hamda ta’limda birlashtiraman.",
+    "ai": {
+      "title": "AI Engineering",
+      "desc": "Ma’lumotdan qarorgacha: machine learning, computer vision va amaliy AI integratsiyalari.",
+      "detail": "Neyron tarmoq maketi kirish, yashirin qatlamlar va chiqish o‘rtasidagi signal yo‘lini ko‘rsatadi.",
+      "skills": "Python · Data Science · Computer Vision"
+    },
+    "robotics": {
+      "title": "Robototexnika",
+      "desc": "Sensor, boshqaruv va mexanika: raqamli qarorni fizik harakatga aylantirish.",
+      "detail": "Robot qo‘lning bo‘g‘imlari ketma-ket harakatlanib, olish va joylashtirish jarayonini namoyish etadi.",
+      "skills": "Arduino · C/C++ · Raspberry Pi"
+    },
+    "physics": {
+      "title": "Fizika",
+      "desc": "Harakat, energiya va elektronika — muhandislik yechimlarini tushunish va o‘rgatish uchun asos.",
+      "detail": "Egri koordinata to‘ri massa va gravitatsiya munosabatining tushuntiruvchi maketi. Bu aniq fizik simulyatsiya emas.",
+      "skills": "Mexanika · Elektronika · Fizik modellar"
+    }
+  },
+  "caseStudy": {
+    "eyebrow": "Loyiha tafsilotlari",
+    "problem": "Vazifa",
+    "solution": "Yechim",
+    "contribution": "Mening hissam",
+    "stack": "Texnologiya va yo‘nalishlar",
+    "next": "Boshqa tanlangan ishlar",
+    "contact": "Loyiha haqida suhbatlashamiz",
+    "p1": {
+      "problem": "O‘quv markazlari va kichik bizneslarda kamera ma’lumotlarini davomat hamda xavfsizlik nazoratiga aylantirish.",
+      "solution": "Chaqimchi AI — kamera va sun’iy intellektni birlashtirgan raqamli nazorat platformasi. Unda o‘quv markazlari uchun davomat va xavfsizlik monitoringi, bizneslar uchun nazorat hamda ota-onalar uchun farzand nazorati yo‘nalishlari mavjud.",
+      "contribution": "Chaqimchi AI loyihasida ishlayman. Platforma mening computer vision va amaliy AI yo‘nalishidagi faoliyatimning bir qismi."
+    },
+    "p2": {
+      "problem": "O‘quvchilarga kod, elektronika va mexanikaning bir tizimda qanday ishlashini amaliy mashg‘ulotlar orqali tushuntirish.",
+      "solution": "Robotronix va Robbit Kids’dagi mashg‘ulotlarda o‘quv robotlari, to‘plamlar va amaliy darslar bilan ishlash. Arduino, C/C++ va Raspberry Pi, Python asosiy vositalar qatoriga kiradi.",
+      "contribution": "2024-yilda Robotronix’da ustoz va muhandis, Robbit Kids’da ustoz sifatida faoliyat yuritganman."
+    },
+    "p3": {
+      "problem": "Muhandislik loyihalari, ta’lim va mutaxassislikni o‘zbekcha hamda inglizcha, esda qoladigan va qulay portfolio orqali taqdim etish.",
+      "solution": "Next.js App Router va React Three Fiber asosidagi kosmik sayohat. Maxsus GLSL shaderlar, DOM bo‘limlariga bog‘langan kamera, qurilmaga mos sifat rejimlari, loyiha sahifalari va TARS yordamchisi bir tajribaga birlashtirilgan.",
+      "contribution": "Bu mening shaxsiy portfolio loyiham: unda texnologiya, dizayn va ta’lim yo‘nalishlarimni birlashtiraman."
+    }
+  },
+  "chatExtra": {
+    "title": "TARS yordamchisi",
+    "prompt1": "Qaysi yo‘nalishlarda ishlaysiz?",
+    "prompt2": "Chaqimchi AI haqida ayting",
+    "prompt3": "Qanday bog‘lanish mumkin?",
+    "retry": "Qayta urinish",
+    "micDenied": "Mikrofonga ruxsat berilmadi. Matn orqali yozishingiz mumkin.",
+    "micUnsupported": "Bu brauzerda ovoz yozish mavjud emas.",
+    "rateLimit": "So‘rovlar ko‘payib ketdi. Birozdan keyin qayta urinib ko‘ring.",
+    "unavailable": "TARS bilan aloqa hozir mavjud emas. Qayta urinib ko‘ring.",
+    "inputLabel": "TARS uchun xabar",
+    "recording": "Ovoz yozilmoqda…",
+    "transcribing": "Ovoz matnga aylantirilmoqda…",
+    "audioMissing": "Musiqa hozir mavjud emas.",
+    "voiceFailed": "Ovozli javob mavjud emas. Javobni matnda o‘qishingiz mumkin.",
+    "startRecording": "Ovoz yozishni boshlash",
+    "stopRecording": "Ovoz yozishni to‘xtatish"
   }
 }

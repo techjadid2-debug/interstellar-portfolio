@@ -31,7 +31,7 @@ export default async function BlogPage({
   const posts = getPosts(locale);
 
   return (
-    <div className="starry-static min-h-screen px-6 py-20 md:px-16 lg:px-32">
+    <div id="main-content" tabIndex={-1} className="starry-static min-h-screen px-6 pb-24 pt-36 md:px-16 lg:px-32">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/"
@@ -48,7 +48,7 @@ export default async function BlogPage({
             <Link key={p.slug} href={`/blog/${p.slug}`} className="glass-card block p-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="font-display text-lg font-semibold text-white">{p.title}</h2>
-                <span className="shrink-0 text-[0.65rem] text-[#6b7487]">
+                <span className="shrink-0 text-[0.65rem] text-[#a3adbf]">
                   {p.minutes} {t("minRead")}
                 </span>
               </div>

@@ -21,7 +21,7 @@ export function getPosts(locale: string): PostMeta[] {
   if (!fs.existsSync(dir)) return [];
   return fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith(".mdx"))
+    .filter((f) => f.endsWith(".mdx") && !matter(fs.readFileSync(path.join(dir, f), "utf-8")).data.draft)
     .map((file) => {
       const raw = fs.readFileSync(path.join(dir, file), "utf-8");
       const { data, content } = matter(raw);
@@ -37,10 +37,12 @@ export function getPosts(locale: string): PostMeta[] {
 }
 
 export function getPost(locale: string, slug: string): Post | null {
+  if (!/^[a-z0-9-]+$/.test(slug)) return null;
   const file = path.join(blogDir(locale), `${slug}.mdx`);
   if (!fs.existsSync(file)) return null;
   const raw = fs.readFileSync(file, "utf-8");
   const { data, content } = matter(raw);
+  if (data.draft) return null;
   return {
     slug,
     title: String(data.title ?? slug),

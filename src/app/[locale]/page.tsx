@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import SceneWrapper from "@/components/canvas/SceneWrapper";
 import Hud from "@/components/ui/Hud";
+import JourneyController from "@/components/ui/JourneyController";
 import {
   HeroSection,
   WormholeSection,
@@ -55,9 +56,10 @@ export default async function HomePage({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <JourneyController />
       <SceneWrapper />
       <Hud />
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10">
         <HeroSection />
         <WormholeSection />
         <AboutSection />

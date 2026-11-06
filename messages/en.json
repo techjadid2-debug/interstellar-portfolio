@@ -1,14 +1,14 @@
 {
   "meta": {
-    "title": "Abdulvosit Zokirjonov — AI Engineer · Developer · Roboticist",
+    "title": "Abdulvosit Zokirjonov — AI · Robotics · Physics",
     "description": "Abdulvosit Zokirjonov's Interstellar-styled 3D portfolio: projects and teaching in artificial intelligence, robotics, and software."
   },
   "hero": {
     "greeting": "WELCOME TO THE VOYAGE",
     "name": "ABDULVOSIT",
     "surname": "ZOKIRJONOV",
-    "tagline": "AI Engineer · Developer · Roboticist",
-    "sub": "IT and robotics are my creative playground. I blend technology with design and creativity — and teach my students to do the same.",
+    "tagline": "AI Engineering · Robotics · Physics",
+    "sub": "I connect artificial intelligence, robotics and physics through practical projects and education.",
     "quote": "“We've always defined ourselves by the ability to overcome the impossible.”",
     "scroll": "Scroll down to begin the journey"
   },
@@ -80,6 +80,16 @@
         "title": "ONE CORE",
         "desc": "A 2D puzzle-platformer built in Godot 4: Piko and Atlas pass a single power core between them to escape a failing nuclear plant across 10 levels. Web, PWA, and Telegram Mini App.",
         "tags": "Godot 4 · Game · Telegram Mini App"
+      },
+      "p9": {
+        "title": "ENES Monitoring",
+        "desc": "AI camera analytics for retail stores: counts customer traffic, builds heat maps, watches checkout queues and sends Telegram alerts — video stays on the owner's NVR, only analytics go to the cloud.",
+        "tags": "Computer Vision · Retail Analytics · SaaS"
+      },
+      "p10": {
+        "title": "Milliy Test Bot",
+        "desc": "Telegram bot for the Milliy Sertifikat language exam: practice tests, timed live mock exams and AI-assisted essay analysis with feedback — right inside Telegram (@milliytest2_bot).",
+        "tags": "Telegram Bot · EdTech · AI"
       }
     }
   },
@@ -170,7 +180,7 @@
     "chatSend": "Send",
     "chatThinking": "TARS is thinking…",
     "chatError": "Connection lost. Try again — honesty setting: 90%.",
-    "chatGreeting": "Hi! I'm TARS — Abdulvosit's AI assistant. Ask me about him, his projects, or his courses. You can also hold the mic button to speak.",
+    "chatGreeting": "Hello! I’m TARS, Abdulvosit’s assistant. Ask about projects, expertise or education.",
     "chatMic": "Hold to speak",
     "chatVoiceOn": "Voice replies on",
     "chatVoiceOff": "Voice replies off",
@@ -183,7 +193,7 @@
     "timeHours": "h",
     "audioPlay": "Play music",
     "audioPause": "Pause music",
-    "audioMissing": "No track found — add public/audio/interstellar.mp3",
+    "audioMissing": "Music is currently unavailable.",
     "nav": {
       "s0": "Gargantua",
       "s1": "Wormhole",
@@ -216,5 +226,103 @@
     "title": "SYSTEMS MALFUNCTION",
     "desc": "An unexpected error occurred. TARS is ready to restart the systems.",
     "retry": "Try again"
+  },
+  "interface": {
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "navExpertise": "Expertise",
+    "navProjects": "Projects",
+    "navEducation": "Experience",
+    "navBlog": "Journal",
+    "navContact": "Contact",
+    "viewProjects": "Explore my work",
+    "viewExperience": "Experience & education",
+    "featured": "Selected work",
+    "otherProjects": "More explorations",
+    "demo": "Open live demo",
+    "details": "Explore the project",
+    "backProjects": "Back to projects",
+    "quality": "Scene quality",
+    "auto": "Auto",
+    "high": "High",
+    "lite": "Light",
+    "sceneFallback": "3D is unavailable. You can continue in the light view.",
+    "autoLite": "The scene switched to the light view to keep this device smooth. You can pick High quality manually.",
+    "reduced": "Your reduced motion preference is active.",
+    "qualityHint": "Light mode uses a static cosmic scene.",
+    "signal": "From an idea to a working system",
+    "location": "Fergana, Uzbekistan",
+    "focus": "Three disciplines. One creative space.",
+    "contactLead": "Let’s explore the next idea together.",
+    "telegramCta": "Message on Telegram",
+    "workTitle": "Engineering work",
+    "workRole": "Working on Chaqimchi AI — a camera-based AI monitoring platform.",
+    "modelNote": "Interactive scientific model",
+    "staticNote": "Choose High scene quality to explore the 3D model.",
+    "outbound": "opens in a new tab"
+  },
+  "expertise": {
+    "title": "From knowledge to working systems",
+    "intro": "I connect artificial intelligence, robotics and physics through practical projects and education.",
+    "ai": {
+      "title": "AI Engineering",
+      "desc": "From data to decisions: machine learning, computer vision and practical AI integrations.",
+      "detail": "The neural network model illustrates signals passing through input, hidden and output layers.",
+      "skills": "Python · Data Science · Computer Vision"
+    },
+    "robotics": {
+      "title": "Robotics",
+      "desc": "Sensors, control and mechanics: translating digital decisions into physical movement.",
+      "detail": "The articulated robot arm demonstrates a sequential pick-and-place motion.",
+      "skills": "Arduino · C/C++ · Raspberry Pi"
+    },
+    "physics": {
+      "title": "Physics",
+      "desc": "Motion, energy and electronics — foundations for understanding and teaching engineering.",
+      "detail": "A curved coordinate grid illustrates the relationship between mass and gravity. It is an explanatory model, not an exact physical simulation.",
+      "skills": "Mechanics · Electronics · Physical models"
+    }
+  },
+  "caseStudy": {
+    "eyebrow": "Project field notes",
+    "problem": "The challenge",
+    "solution": "The approach",
+    "contribution": "My involvement",
+    "stack": "Tools & disciplines",
+    "next": "More selected work",
+    "contact": "Let’s talk about the project",
+    "p1": {
+      "problem": "Turning camera data into attendance and security monitoring for learning centres and small businesses.",
+      "solution": "Chaqimchi AI combines cameras and artificial intelligence in a digital monitoring platform. Its areas include attendance and security for learning centres, business monitoring and child monitoring for parents.",
+      "contribution": "I work on Chaqimchi AI. The platform is part of my work in computer vision and applied artificial intelligence."
+    },
+    "p2": {
+      "problem": "Helping students understand how code, electronics and mechanics work together through hands-on learning.",
+      "solution": "Educational robots, kits and practical lessons at Robotronix and Robbit Kids. The tools include Arduino with C/C++ and Raspberry Pi with Python.",
+      "contribution": "In 2024, I worked as an instructor and engineer at Robotronix and as an instructor at Robbit Kids."
+    },
+    "p3": {
+      "problem": "Presenting engineering projects, education and expertise through a memorable, accessible portfolio in Uzbek and English.",
+      "solution": "A cosmic journey built with Next.js App Router and React Three Fiber. Custom GLSL shaders, a camera driven by DOM sections, adaptive quality, project pages and the TARS assistant form one experience.",
+      "contribution": "This is my personal portfolio project, bringing together my interests in technology, design and education."
+    }
+  },
+  "chatExtra": {
+    "title": "TARS assistant",
+    "prompt1": "What are your areas of expertise?",
+    "prompt2": "Tell me about Chaqimchi AI",
+    "prompt3": "How can I get in touch?",
+    "retry": "Try again",
+    "micDenied": "Microphone permission was denied. You can still type a message.",
+    "micUnsupported": "Voice recording is unavailable in this browser.",
+    "rateLimit": "Too many requests. Please try again shortly.",
+    "unavailable": "TARS is temporarily unavailable. Please try again.",
+    "inputLabel": "Message to TARS",
+    "recording": "Recording…",
+    "transcribing": "Transcribing your voice…",
+    "audioMissing": "Music is currently unavailable.",
+    "voiceFailed": "Voice playback is unavailable. You can still read the reply.",
+    "startRecording": "Start recording",
+    "stopRecording": "Stop recording"
   }
 }

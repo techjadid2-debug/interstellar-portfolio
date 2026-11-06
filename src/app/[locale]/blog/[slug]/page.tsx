@@ -69,7 +69,7 @@ export default async function BlogPostPage({
   };
 
   return (
-    <div className="starry-static min-h-screen px-6 py-20 md:px-16 lg:px-32">
+    <div id="main-content" tabIndex={-1} className="starry-static min-h-screen px-6 pb-24 pt-36 md:px-16 lg:px-32">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -89,7 +89,7 @@ export default async function BlogPostPage({
         <p className="mt-3 text-xs text-[#f5b545]">
           {post.date} · {post.minutes} {t("minRead")}
         </p>
-        <div className="prose prose-invert prose-sm mt-10 max-w-none prose-headings:font-display prose-a:text-[#7dd3fc] prose-strong:text-[#f5b545]">
+        <div className="prose prose-invert prose-base mt-10 max-w-none prose-headings:font-display prose-a:text-[#7dd3fc] prose-strong:text-[#f5b545]">
           <MDXRemote source={post.content} />
         </div>
       </article>

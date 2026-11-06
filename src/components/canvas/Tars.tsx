@@ -1,57 +1,35 @@
 "use client";
-
-import { useRef } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-
+import { Indicator } from "./ShipParts";
+import { ModelSlot, useModel } from "./Model";
+import { useJourney } from "@/store/useJourney";
 const offset = new THREE.Vector3();
-const targetPos = new THREE.Vector3();
-
-const SLAB_X = [-0.27, -0.09, 0.09, 0.27];
-
-export default function Tars() {
-  const groupRef = useRef<THREE.Group>(null);
-  const slabRefs = useRef<(THREE.Mesh | null)[]>([]);
-
-  useFrame((state, dt) => {
-    const g = groupRef.current;
-    if (!g) return;
-    const cam = state.camera;
-    // Hover at the bottom-right of the view, trailing the camera softly.
-    offset.set(1.5, -0.95, -3.2).applyQuaternion(cam.quaternion);
-    targetPos.copy(cam.position).add(offset);
-    g.position.lerp(targetPos, Math.min(1, dt * 5));
-    g.quaternion.slerp(cam.quaternion, Math.min(1, dt * 5));
-
-    const e = state.clock.elapsedTime;
-    slabRefs.current.forEach((slab, i) => {
-      if (!slab) return;
-      const outer = i === 0 || i === 3 ? 1 : 0.35;
-      slab.position.y = Math.sin(e * 1.8 + i * 1.4) * 0.03 * outer;
+const target = new THREE.Vector3();
+function TarsModel() {
+  const scene = useModel("tars");
+  const limbs = useMemo(() => [0, 1, 2, 3].map((i) => scene.getObjectByName(`limb-${i}`) ?? null), [scene]);
+  useFrame((state) => {
+    limbs.forEach((limb, i) => {
+      if (limb) limb.rotation.x = Math.sin(state.clock.elapsedTime * 0.7 + i * 0.8) * (i === 0 || i === 3 ? 0.06 : 0.012);
     });
-    g.rotation.z += Math.sin(e * 0.7) * 0.0006;
   });
-
-  return (
-    <group ref={groupRef} scale={0.55}>
-      {SLAB_X.map((x, i) => (
-        <mesh
-          key={i}
-          position={[x, 0, 0]}
-          ref={(el) => {
-            slabRefs.current[i] = el;
-          }}
-        >
-          <boxGeometry args={[0.16, 0.85, 0.22]} />
-          <meshStandardMaterial color="#3a3f46" metalness={0.55} roughness={0.35} />
-        </mesh>
-      ))}
-      {/* status screen */}
-      <mesh position={[0.09, 0.18, 0.115]}>
-        <boxGeometry args={[0.1, 0.14, 0.01]} />
-        <meshBasicMaterial color={new THREE.Color(1.6, 1.0, 0.35)} toneMapped={false} />
-      </mesh>
-      <pointLight color="#dfe8f2" intensity={0.7} distance={3} decay={2} />
-    </group>
-  );
+  return <primitive object={scene} />;
+}
+export default function Tars() {
+  const group = useRef<THREE.Group>(null);
+  const status = useJourney((s) => s.chatStatus);
+  useFrame((state, dt) => {
+    if (!group.current) return;
+    offset.set(Math.min(3.7, state.viewport.aspect * 2.3), -1.7, -7).applyQuaternion(state.camera.quaternion);
+    target.copy(state.camera.position).add(offset);
+    group.current.position.lerp(target, Math.min(1, dt * 8));
+    group.current.quaternion.copy(state.camera.quaternion);
+  });
+  const color = status === "recording" ? "#f18776" : status === "thinking" ? "#f5b545" : status === "speaking" ? "#8cdbbc" : "#9cdcf7";
+  return <group ref={group} scale={0.4}>
+    <ModelSlot name="tars"><TarsModel /></ModelSlot>
+    {[0, 1, 2, 3].map((i) => <Indicator key={i} position={[0.1125, 0.5 - i * 0.035, 0.172]} size={[i === 0 ? 0.12 : 0.09, 0.009, 0.006]} color={color} />)}
+  </group>;
 }

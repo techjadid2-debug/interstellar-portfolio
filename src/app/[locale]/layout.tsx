@@ -8,6 +8,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/site";
 import "../globals.css";
+import SiteHeader from "@/components/ui/SiteHeader";
 
 const orbitron = Orbitron({
   subsets: ["latin"],
@@ -57,12 +58,14 @@ export default async function LocaleLayout({
   }
   setRequestLocale(locale);
 
+  const ui = await getTranslations({ locale, namespace: "interface" });
+
   return (
     <html lang={locale}>
       <body
         className={`${orbitron.variable} ${spaceGrotesk.variable} font-sans antialiased`}
       >
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider><a className="skip-link" href="#main-content">{ui("skip")}</a><SiteHeader />{children}</NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
       </body>
