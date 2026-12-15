@@ -1,5 +1,8 @@
 // Shared GLSL noise helpers injected into the custom shaders.
 export const NOISE_GLSL = /* glsl */ `
+  #ifndef NOISE_OCTAVES
+  #define NOISE_OCTAVES 4
+  #endif
   float hash21(vec2 p) {
     p = fract(p * vec2(234.34, 435.345));
     p += dot(p, p + 34.23);
@@ -20,7 +23,7 @@ export const NOISE_GLSL = /* glsl */ `
   float fbm2(vec2 p) {
     float v = 0.0;
     float amp = 0.5;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < NOISE_OCTAVES; i++) {
       v += amp * noise2(p);
       p = p * 2.03 + vec2(11.7, 5.3);
       amp *= 0.5;
@@ -49,7 +52,7 @@ export const NOISE_GLSL = /* glsl */ `
   float fbm3(vec3 p) {
     float v = 0.0;
     float amp = 0.5;
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < NOISE_OCTAVES; i++) {
       v += amp * noise3(p);
       p = p * 2.07 + vec3(13.5, 7.1, 3.7);
       amp *= 0.5;

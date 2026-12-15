@@ -2,7 +2,7 @@
 import { Component, Suspense, useMemo, type ReactNode } from "react";
 import { useGLTF, useTexture } from "@react-three/drei";
 import * as THREE from "three";
-import { MODELS, modelUrl, type ModelKey } from "@/lib/models";
+import { modelUrl, type ModelKey } from "@/lib/models";
 
 // A failed GLB removes only that model; the rest of the scene keeps rendering.
 class ModelBoundary extends Component<{ name: string; children: ReactNode }, { failed: boolean }> {
@@ -65,8 +65,4 @@ export function useModel(key: ModelKey, medium = false) {
     });
     return scene;
   }, [scene, textures]);
-}
-export function preloadModels(medium: boolean) {
-  for (const key of Object.keys(MODELS) as ModelKey[]) useGLTF.preload(modelUrl(key, medium));
-  useTexture.preload(Object.values(TEXTURE_URLS));
 }

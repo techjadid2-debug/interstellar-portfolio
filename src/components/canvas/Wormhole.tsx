@@ -77,6 +77,7 @@ export default function Wormhole({ medium }: { medium: boolean }) {
   const tube = useRef<ShaderMesh>(null);
   const sphere = useRef<ShaderMesh>(null);
   const curve = useMemo(() => new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 20), new THREE.Vector3(1, -0.5, 10), new THREE.Vector3(-1, 0.3, 0), new THREE.Vector3(1, 1, -12), new THREE.Vector3(0, 0, -26)]), []);
+  const defines = useMemo(() => ({ NOISE_OCTAVES: medium ? 2 : 4 }), [medium]);
   const tubeUniforms = useMemo(() => ({ uTime: { value: 0 } }), []);
   const sphereUniforms = useMemo(() => ({ uTime: { value: 0 }, uFade: { value: 1 } }), []);
   useFrame((state) => {
@@ -91,9 +92,9 @@ export default function Wormhole({ medium }: { medium: boolean }) {
     }
   });
   return <group position={POS.wormhole}>
-    <mesh ref={sphere} position={[1.5, -0.5, -3]}><sphereGeometry args={[5.4, medium ? 48 : 96, medium ? 32 : 64]} /><shaderMaterial uniforms={sphereUniforms} vertexShader={SPHERE_VERTEX} fragmentShader={SPHERE_FRAGMENT} transparent depthWrite={false} /></mesh>
+    <mesh ref={sphere} position={[1.5, -0.5, -3]}><sphereGeometry args={[5.4, medium ? 48 : 96, medium ? 32 : 64]} /><shaderMaterial defines={defines} uniforms={sphereUniforms} vertexShader={SPHERE_VERTEX} fragmentShader={SPHERE_FRAGMENT} transparent depthWrite={false} /></mesh>
     {/* Light at the end of the tunnel so the exit never reads as a black hole. */}
     <mesh position={[0, 0, -27]}><planeGeometry args={[10, 10]} /><shaderMaterial vertexShader={GLOW_VERTEX} fragmentShader={GLOW_FRAGMENT} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh>
-    <mesh ref={tube}><tubeGeometry args={[curve, medium ? 64 : 128, 4.4, medium ? 32 : 48, false]} /><shaderMaterial uniforms={tubeUniforms} vertexShader={TUBE_VERTEX} fragmentShader={TUBE_FRAGMENT} transparent side={THREE.BackSide} depthWrite={false} /></mesh>
+    <mesh ref={tube}><tubeGeometry args={[curve, medium ? 64 : 128, 4.4, medium ? 32 : 48, false]} /><shaderMaterial defines={defines} uniforms={tubeUniforms} vertexShader={TUBE_VERTEX} fragmentShader={TUBE_FRAGMENT} transparent side={THREE.BackSide} depthWrite={false} /></mesh>
   </group>;
 }

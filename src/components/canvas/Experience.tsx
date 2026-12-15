@@ -18,12 +18,12 @@ import ScienceModels from "./ScienceModels";
 import { FlightDeck, OrbitalTerrain } from "./WorldDetails";
 import { POS, POS_MOBILE, scrollState } from "./journey";
 import { useJourney } from "@/store/useJourney";
-import { preloadModels } from "./Model";
+import { sceneDpr, stageMask } from "@/lib/scenePerformance";
 import { SUN_POSITION, FILL_POSITION, SUN_COLOR, FILL_COLOR } from "./lighting";
 
 function Lighting() {
   return <><ambientLight intensity={0.08} /><hemisphereLight args={["#b9d8f6", "#171322", 0.45]} /><directionalLight position={SUN_POSITION} intensity={3.2} color={SUN_COLOR} /><directionalLight position={FILL_POSITION} intensity={0.9} color={FILL_COLOR} />
-    <Environment frames={1} resolution={128} environmentIntensity={0.6}>
+    <Environment frames={1} resolution={64} environmentIntensity={0.6}>
       <Lightformer position={[0, 5, -5]} rotation={[Math.PI / 4, 0, 0]} scale={[10, 3, 1]} intensity={3} color="#e5f1ff" />
       <Lightformer position={[-5, 0, 0]} rotation={[0, Math.PI / 2, 0]} scale={[4, 7, 1]} intensity={1.5} color="#8fb0d5" />
       <Lightformer position={[5, 1, 0]} rotation={[0, -Math.PI / 2, 0]} scale={[2, 8, 1]} intensity={2} color="#f3dab0" />
@@ -41,15 +41,15 @@ function SceneRegion({ index, children }: { index: number; children: ReactNode }
   return <group ref={group} visible={false}>{children}</group>;
 }
 function StageDirector({ medium }: { medium: boolean }) {
-  const [stage, setStage] = useState(() => Math.min(5, Math.floor(scrollState.current * 5 + 0.001)));
+  const [stages, setStages] = useState(() => stageMask(scrollState.current * 5));
   const mobile = useJourney((s) => s.mobile);
   const planets = mobile ? POS_MOBILE : POS;
-  const last = useRef(stage);
+  const last = useRef(stages);
   useFrame(() => {
-    const next = Math.min(5, Math.floor(scrollState.current * 5 + 0.001));
-    if (last.current !== next) { last.current = next; setStage(next); }
+    const next = stageMask(scrollState.current * 5);
+    if (last.current !== next) { last.current = next; setStages(next); }
   });
-  const near = (index: number) => Math.abs(index - stage) <= 1;
+  const near = (index: number) => (stages & (1 << index)) !== 0;
   return <>
     {near(0) && <SceneRegion index={0}><Gargantua medium={medium} /><Endurance /></SceneRegion>}
     {near(1) && <SceneRegion index={1}><Wormhole medium={medium} /><Saturn medium={medium} /><Ranger /></SceneRegion>}
@@ -75,14 +75,16 @@ function PerformanceGuard({ onSlow }: { onSlow: () => void }) {
   const stats = useRef({ frames: 0, elapsed: 0, warmup: 0, slow: 0, reported: false });
   useFrame((_, dt) => {
     const s = stats.current;
-    if (s.reported || document.hidden || dt > 0.5) return;
+    if (s.reported || document.hidden) return;
+    // Count long stalls too; discarding them can hide an overloaded GPU.
+    dt = Math.min(dt, 0.5);
     s.warmup += dt;
-    if (s.warmup < 5) return;
+    if (s.warmup < 1.5) return;
     s.frames++; s.elapsed += dt;
-    if (s.elapsed >= 2) {
-      s.slow = s.frames / s.elapsed < 45 ? s.slow + 1 : 0;
+    if (s.elapsed >= 1.25) {
+      s.slow = s.frames / s.elapsed < 28 ? s.slow + 1 : 0;
       s.frames = 0; s.elapsed = 0;
-      if (s.slow >= 3) { s.reported = true; onSlow(); }
+      if (s.slow >= 2) { s.reported = true; onSlow(); }
     }
   });
   return null;
@@ -90,25 +92,25 @@ function PerformanceGuard({ onSlow }: { onSlow: () => void }) {
 export default function Experience() {
   const quality = useJourney((s) => s.quality);
   const mobile = useJourney((s) => s.mobile);
-  // Auto on phones and tablets starts in the lighter tier; a second slowdown hides 3D entirely.
-  const [medium, setMedium] = useState(() => quality === "auto" && mobile);
+  const high = quality === "high";
+  const autoFallback = useJourney((s) => s.autoFallback);
+  const compact = !high && autoFallback;
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     const update = () => setVisible(!document.hidden);
     update(); document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
-  const degraded = quality === "auto" && medium;
-  useEffect(() => { preloadModels(degraded); }, [degraded]);
-  return <div className="fixed inset-0 z-0" aria-hidden="true">
-    <Canvas frameloop={visible ? "always" : "never"} dpr={degraded ? [1, 1.25] : [1, 2]} camera={{ fov: 52, near: 0.1, far: 460, position: [0, 3, 0] }}
+  const tier = high ? "high" : compact ? "compact" : "balanced";
+  return <div className="fixed inset-0 z-0" data-3d-tier={tier} aria-hidden="true">
+    <Canvas frameloop={visible ? "always" : "never"} dpr={sceneDpr(high, compact, mobile)} camera={{ fov: 52, near: 0.1, far: 460, position: [0, 3, 0] }}
       gl={{ antialias: false, powerPreference: "high-performance" }}>
       <ContextGuard />
       <color attach="background" args={["#04060d"]} />
-      <Lighting /><CameraRig /><FlightDeck /><Starfield mobile={degraded} />
-      <Suspense fallback={null}><StageDirector medium={degraded} /></Suspense>
-      <Effects medium={degraded} />
-      {quality === "auto" && <PerformanceGuard key={medium ? "medium" : "full"} onSlow={() => { if (medium) useJourney.setState({ autoFallback: true }); else setMedium(true); }} />}
+      <Lighting /><CameraRig /><FlightDeck /><Starfield mobile={!high} />
+      <Suspense fallback={null}><StageDirector medium={!high} /></Suspense>
+      {!compact && <Effects tier={high ? "high" : "balanced"} />}
+      {!high && !compact && <PerformanceGuard onSlow={() => useJourney.setState({ autoFallback: true })} />}
     </Canvas>
   </div>;
 }

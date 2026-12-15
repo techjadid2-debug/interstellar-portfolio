@@ -17,8 +17,7 @@ export default function SceneWrapper() {
   const reduced = useJourney((s) => s.reducedMotion);
   const quality = useJourney((s) => s.quality);
   const failed = useJourney((s) => s.sceneFailed);
-  const autoFallback = useJourney((s) => s.autoFallback);
-  const show = ready && !reduced && !failed && !autoFallback && quality !== "lite";
+  const show = ready && !reduced && !failed && quality !== "lite";
   return <>
     <div className="cosmic-backdrop" data-chapter={CHAPTER_ART[section] ?? CHAPTER_ART[0]} aria-hidden="true" />
     {show && <SceneBoundary><Experience /></SceneBoundary>}

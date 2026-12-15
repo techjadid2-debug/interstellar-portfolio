@@ -1,5 +1,15 @@
 import { test, expect } from "@playwright/test";
+import { sceneDpr, stageMask } from "../src/lib/scenePerformance";
 import { locateJourney } from "../src/lib/journey";
+
+test("scene budget starts with one region and keeps adjacent transitions", () => {
+  expect(stageMask(0)).toBe(1);
+  expect(stageMask(0.66)).toBe(3);
+  expect(stageMask(5)).toBe(48);
+  expect(sceneDpr(false, false, true)).toBe(0.85);
+  expect(sceneDpr(false, true, false)).toBe(0.65);
+  expect(sceneDpr(true, false, false)).toEqual([1, 1.5]);
+});
 
 test("unequal section heights drive the correct scene and preserve reading time", () => {
   const anchors = [0, 900, 1200, 2250, 4400, 5900];
@@ -27,9 +37,10 @@ test("desktop navigation follows actual sections and expertise tabs support arro
 for (const width of [360, 390, 768]) {
   test(`mobile navigation and layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.addInitScript(() => localStorage.setItem("endurance-quality-v1", "auto"));
     await page.goto("/uz");
-    // Explicit Auto still renders 3D on phones and tablets (lighter tier).
+    // The default Auto tier retains 3D on narrow viewports.
+    await expect(page.locator(".quality-menu summary")).toContainText("Avto");
+    await expect(page.locator("[data-3d-tier]")).toHaveAttribute("data-3d-tier", /balanced|compact/);
     await expect(page.locator("canvas")).toHaveCount(1);
     await expect(page.locator(".desktop-nav")).toBeHidden();
     await page.locator(".mobile-menu summary").click();
@@ -112,7 +123,7 @@ test("3D compiles, quality persists and context loss keeps content accessible", 
   await page.goto("/en");
   await expect(page.locator("canvas"), errors.join("\n")).toHaveCount(1, { timeout: 18_000 });
   await page.waitForTimeout(1800);
-  for (const section of ["expertise", "projects", "education", "contact"]) {
+  for (const section of ["passage", "expertise", "projects", "education", "contact"]) {
     await page.locator(`#${section}`).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
     await page.waitForTimeout(1100);
   }
@@ -131,7 +142,7 @@ test("3D compiles, quality persists and context loss keeps content accessible", 
 test("reduced motion keeps each chapter illustrated without a 3D canvas", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/uz");
-  await expect(page.locator(".quality-menu summary")).toContainText("Yuqori");
+  await expect(page.locator(".quality-menu summary")).toContainText("Avto");
   await expect(page.locator(".cosmic-backdrop")).toHaveAttribute("data-chapter", "gargantua");
   await page.locator(".scroll-cue").click();
   await expect(page).toHaveURL(/#passage$/);

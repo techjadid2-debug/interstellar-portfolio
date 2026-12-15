@@ -5,16 +5,16 @@ import Lensing from "./effects/Lensing";
 import WormholeAberration from "./effects/WormholeAberration";
 // EffectComposer switches the renderer to NoToneMapping, so filmic tone mapping has to be an effect here.
 // Order: AO on the scene → bloom on HDR → ACES → vignette → SMAA on the final LDR image.
-export default function Effects({ medium }: { medium: boolean }) {
-  if (medium) {
+export default function Effects({ tier }: { tier: "balanced" | "high" }) {
+  if (tier === "balanced") {
     return <EffectComposer multisampling={0}>
+      <Lensing />
       <Bloom mipmapBlur intensity={0.3} luminanceThreshold={1} luminanceSmoothing={0.3} resolutionScale={0.35} />
       <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
       <Vignette darkness={0.26} offset={0.3} />
-      <SMAA />
     </EffectComposer>;
   }
-  return <EffectComposer multisampling={4}>
+  return <EffectComposer multisampling={0}>
     <N8AO halfRes aoRadius={0.7} distanceFalloff={1} intensity={2.2} quality="low" />
     <Lensing />
     <WormholeAberration />

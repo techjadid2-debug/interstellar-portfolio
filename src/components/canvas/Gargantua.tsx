@@ -101,6 +101,7 @@ export default function Gargantua({ medium }: { medium: boolean }) {
     () =>
       new THREE.ShaderMaterial({
         uniforms: { uTime: { value: 0 }, uInner: { value: 2.5 }, uOuter: { value: 7.0 } },
+        defines: { NOISE_OCTAVES: medium ? 2 : 4 },
         vertexShader: DISK_VERTEX,
         fragmentShader: DISK_FRAGMENT,
         transparent: true,
@@ -108,19 +109,20 @@ export default function Gargantua({ medium }: { medium: boolean }) {
         depthWrite: false,
         side: THREE.DoubleSide,
       }),
-    []
+    [medium]
   );
   const haloMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
         uniforms: { uTime: { value: 0 } },
+        defines: { NOISE_OCTAVES: medium ? 2 : 4 },
         vertexShader: HALO_VERTEX,
         fragmentShader: HALO_FRAGMENT,
         transparent: true,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       }),
-    []
+    [medium]
   );
   const haloRef = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>>(null);
   const diskRef = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>>(null);
@@ -134,7 +136,7 @@ export default function Gargantua({ medium }: { medium: boolean }) {
   return (
     <group position={POS.gargantua} scale={GARGANTUA_SCALE} rotation={[0, 0, -0.12]}>
       <mesh>
-        <sphereGeometry args={[2, 48, 48]} />
+        <sphereGeometry args={[2, medium ? 32 : 48, medium ? 24 : 48]} />
         <meshBasicMaterial color="#000000" />
       </mesh>
       <mesh ref={diskRef} rotation={[Math.PI / 2 - 0.16, 0, 0]} material={diskMat}>
