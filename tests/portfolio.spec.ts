@@ -138,7 +138,7 @@ test("reduced motion keeps each chapter illustrated without a 3D canvas", async 
     await page.locator(`#${id}`).evaluate(el => el.scrollIntoView({ behavior: "instant" }));
     const backdrop = page.locator(".cosmic-backdrop");
     await expect(backdrop).toHaveAttribute("data-chapter", art);
-    expect(await backdrop.evaluate(el => getComputedStyle(el).backgroundImage)).toContain(`/images/world/${art}.svg`);
+    await expect(backdrop).toHaveCSS("background-image", new RegExp(`/images/world/${art}\\.svg`));
   }
   await expect(page.locator("canvas")).toHaveCount(0);
 });
