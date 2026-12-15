@@ -27,8 +27,13 @@ a, button, summary { touch-action:manipulation; }
 .desktop-nav a:hover,.desktop-nav a[aria-current],.mobile-menu a[aria-current] { color:var(--amber); }.desktop-nav .nav-contact { border:1px solid #f5b54565; padding:0 16px; gap:18px; border-radius:5px; color:var(--amber); }
 .header-tools { display:flex; align-items:center; gap:12px; }.locale-switch { display:flex; border:1px solid var(--line); border-radius:5px; overflow:hidden; }.locale-switch a { display:grid; place-items:center; min-width:44px; min-height:44px; color:var(--muted); font-size:12px; }.locale-switch a[aria-current] { color:var(--amber); background:#f5b54513; }
 .mobile-menu { display:none; }.mobile-menu summary { list-style:none; width:44px; height:44px; display:grid; place-items:center; border:1px solid var(--line); border-radius:5px; }.mobile-menu summary::-webkit-details-marker { display:none; }.mobile-menu nav { position:absolute; inset:80px 16px auto; display:flex; flex-direction:column; padding:16px 24px; background:#0a101ef5; border:1px solid var(--line); border-radius:12px; box-shadow:0 20px 60px #0009; }
-.cosmic-backdrop { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; background:radial-gradient(ellipse at 75% 40%,#24304c50,transparent 60%),radial-gradient(1px 1px at 20% 30%,#fff9 0,transparent 100%),radial-gradient(1px 1px at 70% 60%,#fff9 0,transparent 100%),radial-gradient(1px 1px at 85% 15%,#fff9 0,transparent 100%),#04060d; }
-.static-orbit { position:absolute; width:72vw; height:72vw; left:47%; top:2%; border:1px solid #f5b54514; border-radius:50%; transform:rotate(-28deg) scaleY(.38); box-shadow:0 0 60px #f5b54508,inset 0 0 50px #f5b54508; }.static-planet { position:absolute; width:36vw; height:36vw; min-width:260px; min-height:260px; left:66%; top:22%; border-radius:50%; background:radial-gradient(circle at 23% 23%,#65738955,#182034aa 40%,#03050b 75%); box-shadow:-5px -3px 30px #9cdcf71a; }
+.cosmic-backdrop { position:fixed; inset:0; z-index:0; pointer-events:none; background:#04060d url("/images/world/gargantua.svg") center / cover no-repeat; }
+.cosmic-backdrop[data-chapter="passage"] { background-image:url("/images/world/passage.svg"); }
+.cosmic-backdrop[data-chapter="miller"] { background-image:url("/images/world/miller.svg"); }
+.cosmic-backdrop[data-chapter="mann"] { background-image:url("/images/world/mann.svg"); }
+.cosmic-backdrop[data-chapter="edmunds"] { background-image:url("/images/world/edmunds.svg"); }
+.cosmic-backdrop[data-chapter="tesseract"] { background-image:url("/images/world/tesseract.svg"); }
+@media (max-width: 767px) { .cosmic-backdrop { background-position:64% center; } }
 .scene-scrim { position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,#04060dd1 0%,#04060d65 36%,transparent 68%),linear-gradient(0deg,#04060d55,transparent 25%,transparent 78%,#04060d44); }
 .hero-section { position:relative; min-height:100svh; display:flex; align-items:center; padding-block:160px 120px; }.hero-copy { width:min(760px,74%); position:relative; }.eyebrow { color:var(--amber); font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:500; display:flex; align-items:center; gap:10px; }.status-dot { width:6px; height:6px; border-radius:50%; background:var(--amber); box-shadow:0 0 15px #f5b545b0; }
 .hero-copy h1 { font-family:var(--font-orbitron),sans-serif; font-size:clamp(36px,5.4vw,76px); line-height:1.15; font-weight:600; letter-spacing:-.025em; margin-top:30px; text-shadow:0 2px 40px #000; }.hero-copy h1>span { display:block; color:var(--amber); font-size:.57em; letter-spacing:.13em; margin-top:13px; }.hero-disciplines { font-size:clamp(16px,1.5vw,20px); margin-top:30px; color:#d8e2ef; }.hero-intro { max-width:490px; font-size:17px; line-height:1.85; color:#b7c3d4; margin-top:18px; }
@@ -53,3 +58,6 @@ a, button, summary { touch-action:manipulation; }
 @media(max-width:639px) { .tars-launcher { right:14px; bottom:14px; padding:8px 12px; min-height:44px; }.tars-launcher small,.tars-online { display:none; }.tars-launcher .tars-icon { font-size:22px; }.tars-dialog { right:16px; bottom:max(16px,env(safe-area-inset-bottom)); max-height:calc(100dvh - 32px - env(safe-area-inset-bottom)); }.scene-controls { bottom:max(14px,env(safe-area-inset-bottom)); }.tars-launcher { bottom:max(14px,env(safe-area-inset-bottom)); } }
 
 .cover-p1 img { object-fit:contain; background:#ebe8dc; }
+
+/* Extend the flight corridor so the transition is readable at normal scroll speed. */
+.passage-section { min-height:45svh; }

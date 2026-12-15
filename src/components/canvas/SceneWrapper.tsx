@@ -9,7 +9,10 @@ class SceneBoundary extends Component<{ children: ReactNode }, { failed: boolean
   componentDidCatch() { useJourney.setState({ sceneFailed: true }); }
   render() { return this.state.failed ? null : this.props.children; }
 }
+const CHAPTER_ART = ["gargantua", "passage", "miller", "mann", "edmunds", "tesseract"] as const;
+
 export default function SceneWrapper() {
+  const section = useJourney((s) => s.section);
   const ready = useJourney((s) => s.ready);
   const reduced = useJourney((s) => s.reducedMotion);
   const quality = useJourney((s) => s.quality);
@@ -17,7 +20,7 @@ export default function SceneWrapper() {
   const autoFallback = useJourney((s) => s.autoFallback);
   const show = ready && !reduced && !failed && !autoFallback && quality !== "lite";
   return <>
-    <div className="cosmic-backdrop" aria-hidden="true"><div className="static-orbit" /><div className="static-planet" /></div>
+    <div className="cosmic-backdrop" data-chapter={CHAPTER_ART[section] ?? CHAPTER_ART[0]} aria-hidden="true" />
     {show && <SceneBoundary><Experience /></SceneBoundary>}
     <div className="scene-scrim" aria-hidden="true" />
   </>;

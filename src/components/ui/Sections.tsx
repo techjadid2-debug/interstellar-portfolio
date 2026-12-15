@@ -19,7 +19,7 @@ export function HeroSection() {
       <div className="hero-footnote"><span>01 — 06</span><span>{ui("location")}</span></div>
     </div>
     <div className="hero-orbit-label" aria-hidden="true"><span>GARGANTUA</span><i /><span>BEYOND THE HORIZON</span></div>
-    <a href="#expertise" className="scroll-cue"><span aria-hidden="true">↓</span>{t("scroll")}</a>
+    <a href="#passage" className="scroll-cue"><span aria-hidden="true">↓</span>{t("scroll")}</a>
   </section>;
 }
 export function WormholeSection() {

@@ -125,3 +125,19 @@ test("3D compiles, quality persists and context loss keeps content accessible", 
   await expect(page.locator("canvas")).toHaveCount(0);
   await expect(page.locator(".quality-menu summary")).toContainText("Light");
 });
+
+test("reduced motion keeps each chapter illustrated without a 3D canvas", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/uz");
+  await expect(page.locator(".cosmic-backdrop")).toHaveAttribute("data-chapter", "gargantua");
+  await page.locator(".scroll-cue").click();
+  await expect(page).toHaveURL(/#passage$/);
+  await expect(page.locator(".cosmic-backdrop")).toHaveAttribute("data-chapter", "passage");
+  for (const [id, art] of [["expertise", "miller"], ["projects", "mann"], ["education", "edmunds"], ["contact", "tesseract"]]) {
+    await page.locator(`#${id}`).evaluate(el => el.scrollIntoView({ behavior: "instant" }));
+    const backdrop = page.locator(".cosmic-backdrop");
+    await expect(backdrop).toHaveAttribute("data-chapter", art);
+    expect(await backdrop.evaluate(el => getComputedStyle(el).backgroundImage)).toContain(`/images/world/${art}.svg`);
+  }
+  await expect(page.locator("canvas")).toHaveCount(0);
+});

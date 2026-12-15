@@ -15,6 +15,7 @@ import Effects from "./Effects";
 import Saturn from "./Saturn";
 import Ranger from "./Ranger";
 import ScienceModels from "./ScienceModels";
+import { FlightDeck, OrbitalTerrain } from "./WorldDetails";
 import { POS, POS_MOBILE, scrollState } from "./journey";
 import { useJourney } from "@/store/useJourney";
 import { preloadModels } from "./Model";
@@ -40,21 +41,21 @@ function SceneRegion({ index, children }: { index: number; children: ReactNode }
   return <group ref={group} visible={false}>{children}</group>;
 }
 function StageDirector({ medium }: { medium: boolean }) {
-  const [stage, setStage] = useState(0);
+  const [stage, setStage] = useState(() => Math.min(5, Math.floor(scrollState.current * 5 + 0.001)));
   const mobile = useJourney((s) => s.mobile);
   const planets = mobile ? POS_MOBILE : POS;
-  const last = useRef(0);
+  const last = useRef(stage);
   useFrame(() => {
     const next = Math.min(5, Math.floor(scrollState.current * 5 + 0.001));
     if (last.current !== next) { last.current = next; setStage(next); }
   });
-  const near = (index: number) => index >= stage && index <= stage + 1;
+  const near = (index: number) => Math.abs(index - stage) <= 1;
   return <>
     {near(0) && <SceneRegion index={0}><Gargantua medium={medium} /><Endurance /></SceneRegion>}
     {near(1) && <SceneRegion index={1}><Wormhole medium={medium} /><Saturn medium={medium} /><Ranger /></SceneRegion>}
-    {near(2) && <SceneRegion index={2}><Planet kind="miller" position={planets.miller} radius={4} medium={medium} /><ScienceModels /></SceneRegion>}
-    {near(3) && <SceneRegion index={3}><Planet kind="mann" position={planets.mann} radius={5} medium={medium} /></SceneRegion>}
-    {near(4) && <SceneRegion index={4}><Planet kind="edmunds" position={planets.edmunds} radius={4.2} medium={medium} /></SceneRegion>}
+    {near(2) && <SceneRegion index={2}><Planet kind="miller" position={planets.miller} radius={4} medium={medium} /><OrbitalTerrain kind="miller" medium={medium} /><ScienceModels /></SceneRegion>}
+    {near(3) && <SceneRegion index={3}><Planet kind="mann" position={planets.mann} radius={5} medium={medium} /><OrbitalTerrain kind="mann" medium={medium} /></SceneRegion>}
+    {near(4) && <SceneRegion index={4}><Planet kind="edmunds" position={planets.edmunds} radius={4.2} medium={medium} /><OrbitalTerrain kind="edmunds" medium={medium} /></SceneRegion>}
     {near(5) && <SceneRegion index={5}><Tesseract /></SceneRegion>}
     <Tars />
   </>;
@@ -100,11 +101,11 @@ export default function Experience() {
   const degraded = quality === "auto" && medium;
   useEffect(() => { preloadModels(degraded); }, [degraded]);
   return <div className="fixed inset-0 z-0" aria-hidden="true">
-    <Canvas frameloop={visible ? "always" : "never"} dpr={degraded ? [1, 1.25] : [1, 2]} camera={{ fov: 52, near: 0.1, far: 420, position: [0, 3, 0] }}
+    <Canvas frameloop={visible ? "always" : "never"} dpr={degraded ? [1, 1] : [1, 1.65]} camera={{ fov: 52, near: 0.1, far: 460, position: [0, 3, 0] }}
       gl={{ antialias: false, powerPreference: "high-performance" }}>
       <ContextGuard />
       <color attach="background" args={["#04060d"]} />
-      <Lighting /><CameraRig /><Starfield mobile={degraded} />
+      <Lighting /><CameraRig /><FlightDeck /><Starfield mobile={degraded} />
       <Suspense fallback={null}><StageDirector medium={degraded} /></Suspense>
       <Effects medium={degraded} />
       {quality === "auto" && <PerformanceGuard key={medium ? "medium" : "full"} onSlow={() => { if (medium) useJourney.setState({ autoFallback: true }); else setMedium(true); }} />}
