@@ -18,7 +18,8 @@ export function FlightDeck() {
     anchor.current.visible = departure < 0.999;
     anchor.current.position.copy(camera.position);
     anchor.current.quaternion.copy(camera.quaternion);
-    cabin.current.position.set(0, -departure * 0.38, -2 + departure * 2.8);\n    cabin.current.scale.x = Math.min(1.25, (size.width / Math.max(1, size.height)) / 1.3);
+    cabin.current.position.set(0, -departure * 0.38, -2 + departure * 2.8);
+    cabin.current.scale.x = Math.min(1.25, (size.width / Math.max(1, size.height)) / 1.3);
   });
   return <group ref={anchor} name="Endurance flight deck" visible={false}>
     <group ref={cabin} position={[0, 0, -2]}>
