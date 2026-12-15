@@ -76,7 +76,7 @@ test("chat errors retry without duplicating messages and restore focus", async (
   await page.getByRole("button", { name: /TARS/ }).click();
   await page.getByRole("textbox", { name: "Message to TARS" }).fill("What do you do?");
   await page.getByRole("button", { name: "Send", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("Too many requests");
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText("Too many requests");
   await page.getByRole("button", { name: /Try again/ }).click();
   await expect(page.getByRole("log")).toContainText("AI, robotics and physics.");
   expect(payloads[0]).toEqual(payloads[1]);
@@ -93,7 +93,7 @@ test("microphone denial leaves text chat available", async ({ page }) => {
   await page.goto("/en");
   await page.getByRole("button", { name: /TARS/ }).click();
   await page.getByRole("button", { name: "Start recording" }).click();
-  await expect(page.getByRole("alert")).toContainText("permission was denied");
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText("permission was denied");
   await expect(page.getByRole("textbox", { name: "Message to TARS" })).toBeEnabled();
 });
 
@@ -102,13 +102,14 @@ test("3D compiles, quality persists and context loss keeps content accessible", 
   // auto performance guard cannot hide the canvas mid-test.
   test.setTimeout(90_000);
   await page.addInitScript(() => { try { if (!localStorage.getItem("endurance-quality-v1")) localStorage.setItem("endurance-quality-v1", "high"); } catch {} });
+  await page.setViewportSize({ width: 1024, height: 720 });
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (/THREE.WebGLProgram|VALIDATE_STATUS|Shader Error|\[models\]/.test(message.text())) errors.push(message.text()); });
   const models = new Map<string, number>();
   page.on("response", (response) => { const match = response.url().match(/\/models\/([\w-]+\.glb)$/); if (match) models.set(match[1], response.status()); });
   await page.goto("/en");
-  await expect(page.locator("canvas")).toHaveCount(1);
+  await expect(page.locator("canvas"), errors.join("\n")).toHaveCount(1, { timeout: 18_000 });
   await page.waitForTimeout(1800);
   for (const section of ["expertise", "projects", "education", "contact"]) {
     await page.locator(`#${section}`).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));

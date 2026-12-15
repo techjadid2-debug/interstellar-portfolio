@@ -17,7 +17,8 @@ export default function JourneyController() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const { section, progress } = locateJourney(window.scrollY + 96, anchors);
+      // Anchor positions can have subpixels; a scroll jump lands on whole pixels.
+      const { section, progress } = locateJourney(window.scrollY + 97, anchors);
       journeyProgress.target = progress;
       if (useJourney.getState().section !== section) useJourney.getState().setSection(section);
     };
