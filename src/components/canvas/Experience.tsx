@@ -101,7 +101,7 @@ export default function Experience() {
   const degraded = quality === "auto" && medium;
   useEffect(() => { preloadModels(degraded); }, [degraded]);
   return <div className="fixed inset-0 z-0" aria-hidden="true">
-    <Canvas frameloop={visible ? "always" : "never"} dpr={degraded ? [1, 1] : [1, 1.65]} camera={{ fov: 52, near: 0.1, far: 460, position: [0, 3, 0] }}
+    <Canvas frameloop={visible ? "always" : "never"} dpr={degraded ? [1, 1.25] : [1, 2]} camera={{ fov: 52, near: 0.1, far: 460, position: [0, 3, 0] }}
       gl={{ antialias: false, powerPreference: "high-performance" }}>
       <ContextGuard />
       <color attach="background" args={["#04060d"]} />

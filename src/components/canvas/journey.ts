@@ -1,5 +1,6 @@
 import * as THREE from "three";
 export { journeyProgress as scrollState } from "@/lib/journey";
+export const GARGANTUA_SCALE = 1.16;
 export const POS = {
   gargantua: new THREE.Vector3(7, 1, -22), wormhole: new THREE.Vector3(0, 0, -80),
   miller: new THREE.Vector3(14, -4.5, -151), mann: new THREE.Vector3(5.5, 4.5, -190),

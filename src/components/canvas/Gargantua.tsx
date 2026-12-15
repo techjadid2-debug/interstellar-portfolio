@@ -3,7 +3,7 @@
 import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { POS } from "./journey";
+import { GARGANTUA_SCALE, POS } from "./journey";
 import { NOISE_GLSL } from "./shaders";
 
 const DISK_VERTEX = /* glsl */ `
@@ -132,7 +132,7 @@ export default function Gargantua({ medium }: { medium: boolean }) {
   });
 
   return (
-    <group position={POS.gargantua} rotation={[0, 0, -0.12]}>
+    <group position={POS.gargantua} scale={GARGANTUA_SCALE} rotation={[0, 0, -0.12]}>
       <mesh>
         <sphereGeometry args={[2, 48, 48]} />
         <meshBasicMaterial color="#000000" />

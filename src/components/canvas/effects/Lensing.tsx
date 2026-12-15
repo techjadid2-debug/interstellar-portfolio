@@ -3,10 +3,10 @@ import { useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { LensingEffect } from "./LensingEffect";
-import { POS, scrollState } from "../journey";
+import { GARGANTUA_SCALE, POS, scrollState } from "../journey";
 const world = new THREE.Vector3();
 const center = new THREE.Vector2();
-const SHADOW_RADIUS = 2;
+const SHADOW_RADIUS = 2 * GARGANTUA_SCALE;
 export default function Lensing() {
   const effect = useMemo(() => new LensingEffect(), []);
   useFrame(({ camera, size }) => {

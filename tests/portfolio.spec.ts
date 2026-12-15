@@ -27,8 +27,9 @@ test("desktop navigation follows actual sections and expertise tabs support arro
 for (const width of [360, 390, 768]) {
   test(`mobile navigation and layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
+    await page.addInitScript(() => localStorage.setItem("endurance-quality-v1", "auto"));
     await page.goto("/uz");
-    // Auto quality now renders 3D on phones and tablets (lighter tier).
+    // Explicit Auto still renders 3D on phones and tablets (lighter tier).
     await expect(page.locator("canvas")).toHaveCount(1);
     await expect(page.locator(".desktop-nav")).toBeHidden();
     await page.locator(".mobile-menu summary").click();
@@ -130,6 +131,7 @@ test("3D compiles, quality persists and context loss keeps content accessible", 
 test("reduced motion keeps each chapter illustrated without a 3D canvas", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/uz");
+  await expect(page.locator(".quality-menu summary")).toContainText("Yuqori");
   await expect(page.locator(".cosmic-backdrop")).toHaveAttribute("data-chapter", "gargantua");
   await page.locator(".scroll-cue").click();
   await expect(page).toHaveURL(/#passage$/);

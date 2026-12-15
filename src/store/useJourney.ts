@@ -10,7 +10,7 @@ type JourneyState = {
   setDiscipline: (discipline: Discipline) => void;
 };
 export const useJourney = create<JourneyState>((set) => ({
-  section: 0, quality: "auto", discipline: "ai", ready: false,
+  section: 0, quality: "high", discipline: "ai", ready: false,
   mobile: true, reducedMotion: false, sceneFailed: false, autoFallback: false, chatStatus: "idle",
   setSection: (section) => set({ section }),
   setDiscipline: (discipline) => set({ discipline }),
